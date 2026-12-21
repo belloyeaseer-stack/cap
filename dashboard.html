@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1B33" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%228%22%20y1%3D%226%22%20x2%3D%2256%22%20y2%3D%2258%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FDF3D1%22/%3E%3Cstop%20offset%3D%220.48%22%20stop-color%3D%22%23D4A843%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238F6717%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23050C18%22/%3E%3Cpolygon%20points%3D%2232%2C7%2054%2C19.5%2054%2C44.5%2032%2C57%2010%2C44.5%2010%2C19.5%22%20fill%3D%22rgba%28212%2C168%2C67%2C0.12%29%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%222.6%22/%3E%3Cpolygon%20points%3D%2232%2C14%2047%2C22.5%2047%2C41.5%2032%2C50%2017%2C41.5%2017%2C22.5%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%221.2%22%20opacity%3D%220.55%22/%3E%3Cpath%20d%3D%22M39.5%2024.5C37.6%2022.1%2034.8%2020.8%2031.6%2020.8C25.5%2020.8%2021%2025.5%2021%2032C21%2038.5%2025.5%2043.2%2031.6%2043.2C35%2043.2%2037.9%2041.7%2039.8%2039.2%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22/%3E%3Cpolygon%20points%3D%2232%2C27.5%2036.5%2C32%2032%2C36.5%2027.5%2C32%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E" />
+  <title>Dashboard · Capitaiora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --navy:#0B1B33; --navy-deep:#050C18; --navy-2:#14305A; --gold:#D4A843; --gold-2:#FBF0C9; --bg:#F3F5F9; --surface:#FFFFFF; --text:#0F172A; --muted:#64748B; --border:#E2E8F0; --success:#059669; --danger:#DC2626; --warning:#D97706; --radius:16px; --shadow:0 4px 24px rgba(11,27,51,.06); }
+    * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+    html, body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased; overflow-x:hidden; min-height:100dvh; max-width:100%; }
+    a { color:inherit; text-decoration:none; }
+    button, input, select, textarea { font:inherit; }
+    button { cursor:pointer; min-height:48px; touch-action:manipulation; }
+    h1 { font-size:clamp(22px,3.6vw,30px); font-weight:700; color:var(--navy); letter-spacing:-.015em; }
+    h2 { font-size:clamp(18px,2.8vw,22px); font-weight:600; color:var(--navy); }
+    h3 { font-size:16px; font-weight:600; color:var(--navy); }
+    .caption { font-size:12px; color:var(--muted); } .muted { color:var(--muted); }
+    .page-head { margin-bottom:20px; } .page-head p { color:var(--muted); font-size:14px; margin-top:4px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 20px; border-radius:12px; border:1px solid transparent; font-weight:600; font-size:14px; transition:all .15s ease; white-space:nowrap; }
+    .btn:active { transform:scale(.985); } .btn:disabled { opacity:.6; cursor:not-allowed; }
+    .btn-full { width:100%; } .btn-sm { min-height:42px; padding:0 14px; font-size:13px; } .btn-icon { min-width:48px; min-height:48px; padding:0; }
+    .btn-primary { background:linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color:#fff; box-shadow:0 6px 18px rgba(11,27,51,.16); }
+    .btn-gold { background:linear-gradient(135deg, var(--gold) 0%, #BC8C26 100%); color:var(--navy); box-shadow:0 6px 18px rgba(212,168,67,.25); }
+    .btn-ghost { background:#fff; border-color:var(--border); color:var(--navy); }
+    .btn-danger { background:var(--danger); color:#fff; }
+    .card { background:var(--surface); border:1px solid rgba(11,27,51,.07); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); min-width:0; }
+    .input-group { display:flex; flex-direction:column; gap:6px; margin-bottom:15px; }
+    .label { font-size:13px; font-weight:600; color:var(--navy); }
+    .input { width:100%; min-height:48px; padding:12px 14px; border:1px solid #CBD5E1; border-radius:12px; background:#fff; color:var(--text); outline:none; font-size:16px; transition:border-color .15s, box-shadow .15s; }
+    .input:focus { border-color:var(--navy); box-shadow:0 0 0 3px rgba(11,27,51,.09); }
+    textarea.input { min-height:96px; resize:vertical; }
+    .error-text { font-size:12px; color:var(--danger); }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+    .chip { min-height:40px; padding:0 14px; border-radius:999px; border:1px solid var(--border); background:#F8FAFC; color:var(--navy); font-size:13px; font-weight:600; }
+    .badge { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; text-transform:capitalize; white-space:nowrap; }
+    .badge-dot { width:6px; height:6px; border-radius:50%; background:currentColor; }
+    .badge-pending, .badge-warning { background:rgba(217,119,6,.12); color:#B45309; }
+    .badge-success { background:rgba(5,150,105,.12); color:#047857; }
+    .badge-danger { background:rgba(220,38,38,.12); color:#B91C1C; }
+    .badge-muted { background:rgba(100,116,139,.14); color:#475569; }
+    .kpi-card { background:var(--surface); border:1px solid rgba(11,27,51,.07); border-radius:var(--radius); padding:16px 18px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:5px; }
+    .kpi-label { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; }
+    .kpi-value { font-size:clamp(20px,3vw,26px); font-weight:700; color:var(--navy); }
+    .empty-state { text-align:center; padding:36px 16px; color:var(--muted); }
+    .empty-ico { width:54px; height:54px; border-radius:16px; margin:0 auto 12px; background:rgba(11,27,51,.05); color:var(--navy); display:flex; align-items:center; justify-content:center; }
+    .skeleton { background:linear-gradient(90deg,#E2E8F0 25%,#F1F5F9 50%,#E2E8F0 75%); background-size:200% 100%; animation:sh 1.2s infinite; border-radius:10px; height:22px; }
+    @keyframes sh { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+    .table-wrap { display:none; width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    .table { width:100%; border-collapse:collapse; font-size:14px; min-width:660px; }
+    .table th, .table td { text-align:left; padding:13px 14px; border-bottom:1px solid var(--border); vertical-align:middle; }
+    .table th { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; background:#F8FAFC; }
+    .table tbody tr:hover { background:#F8FAFC; }
+    .stack-list { display:flex; flex-direction:column; gap:12px; }
+    .stack-card { background:#F8FAFC; border:1px solid var(--border); border-radius:14px; padding:14px 16px; display:flex; flex-direction:column; gap:6px; }
+    .stack-row { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+    .flex-between { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .form-grid { display:grid; grid-template-columns:1fr; gap:0 16px; }
+    .tabs { display:grid; grid-template-columns:repeat(auto-fit,minmax(108px,1fr)); gap:6px; background:#EEF2F6; padding:5px; border-radius:14px; margin-bottom:20px; }
+    .tab-btn { border:none; background:transparent; border-radius:10px; font-weight:600; font-size:14px; color:var(--muted); transition:.15s; }
+    .tab-btn.active { background:var(--navy); color:#fff; box-shadow:0 4px 12px rgba(11,27,51,.18); }
+    .tab-panel { display:none; } .tab-panel.active { display:block; }
+    .hidden { display:none !important; }
+    .copy-btn { display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:0 10px; border-radius:8px; border:1px solid var(--border); background:#fff; color:var(--navy); font-size:12px; font-weight:600; }
+    .frozen-banner { background:rgba(220,38,38,.1); border:1px solid rgba(220,38,38,.35); color:#991B1B; padding:12px 16px; border-radius:14px; font-size:13px; font-weight:600; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+    .notice-box { margin-top:6px; padding:10px 12px; border-radius:10px; font-size:12.5px; line-height:1.45; border-left:3px solid var(--navy); background:#F1F5F9; color:#1E293B; }
+    .notice-box.approved { border-left-color:#059669; background:rgba(5,150,105,.08); color:#065F46; }
+    .notice-box.rejected { border-left-color:#DC2626; background:rgba(220,38,38,.08); color:#991B1B; }
+    .notice-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; opacity:.8; display:block; margin-bottom:2px; }
+    .shell { display:flex; min-height:100dvh; width:100%; max-width:100%; overflow-x:hidden; }
+    .sidebar { position:fixed; top:0; left:0; bottom:0; width:272px; background:linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%); color:#fff; padding:max(18px,env(safe-area-inset-top)) 14px max(20px,env(safe-area-inset-bottom)); display:flex; flex-direction:column; transform:translateX(-100%); transition:transform .24s cubic-bezier(.16,1,.3,1); z-index:8000; overflow-y:auto; border-right:1px solid rgba(212,168,67,.18); }
+    .sidebar.open { transform:translateX(0); }
+    .sidebar-overlay { position:fixed; inset:0; background:rgba(5,12,24,.68); backdrop-filter:blur(3px); z-index:7900; display:none; }
+    .sidebar-overlay.open { display:block; }
+    .brand { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:2px 8px 18px; border-bottom:1px solid rgba(255,255,255,.09); margin-bottom:14px; }
+    .brand-left { display:flex; align-items:center; gap:11px; }
+    .brand-crest { width:40px; height:40px; flex-shrink:0; }
+    .brand-title { font-family:'Playfair Display',Georgia,serif; font-size:18px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#fff; }
+    .brand-sub { font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-2); }
+    .sb-close { width:40px; height:40px; min-height:40px; border-radius:10px; border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.06); color:#fff; display:flex; align-items:center; justify-content:center; }
+    .nav { display:flex; flex-direction:column; gap:4px; flex:1; }
+    .nav a, .nav button { display:flex; align-items:center; gap:12px; min-height:48px; padding:0 14px; border-radius:12px; color:rgba(226,232,240,.84); background:transparent; border:none; text-align:left; width:100%; font-weight:500; font-size:14px; transition:all .15s; }
+    .nav a:hover, .nav button:hover { background:rgba(255,255,255,.07); color:#fff; }
+    .nav a.active { background:linear-gradient(90deg, rgba(212,168,67,.24), rgba(212,168,67,.06)); color:var(--gold-2); font-weight:600; box-shadow:inset 3px 0 0 var(--gold); }
+    .nav-foot { margin-top:auto; padding-top:12px; border-top:1px solid rgba(255,255,255,.09); }
+    .main { flex:1; min-width:0; display:flex; flex-direction:column; }
+    .topbar { position:sticky; top:0; z-index:5000; background:rgba(255,255,255,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:max(10px,env(safe-area-inset-top)) 14px 10px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .avatar { width:40px; height:40px; min-height:40px; border-radius:50%; background:linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color:var(--gold-2); font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; border:2px solid rgba(212,168,67,.6); cursor:pointer; flex-shrink:0; overflow:hidden; padding:0; }
+    .profile-menu { position:absolute; top:54px; left:0; background:#fff; border:1px solid var(--border); border-radius:14px; box-shadow:0 16px 40px rgba(11,27,51,.16); padding:8px; display:none; min-width:190px; z-index:6000; }
+    .profile-menu.open { display:flex; flex-direction:column; gap:4px; }
+    .profile-menu a, .profile-menu button { min-height:44px; padding:0 12px; display:flex; align-items:center; gap:10px; border-radius:10px; border:none; background:transparent; text-align:left; font-size:14px; font-weight:500; }
+    .cur-switch { display:inline-flex; background:#EEF2F6; border:1px solid var(--border); border-radius:11px; padding:3px; flex-shrink:0; }
+    .cur-switch button { min-height:38px; min-width:44px; border:none; border-radius:8px; background:transparent; font-size:12px; font-weight:700; color:var(--muted); transition:.15s; }
+    .cur-select{min-height:40px;max-width:112px;padding:0 10px;border-radius:11px;border:1px solid var(--border);background:var(--navy);color:var(--gold-2);font-size:13px;font-weight:700;outline:none;cursor:pointer;flex-shrink:0}
+    .cur-switch button.active { background:var(--navy); color:var(--gold-2); box-shadow:0 2px 8px rgba(11,27,51,.2); }
+    .content { padding:18px 14px calc(86px + env(safe-area-inset-bottom)); width:100%; max-width:1220px; margin:0 auto; }
+    .bottom-nav { position:fixed; left:0; right:0; bottom:0; z-index:6500; background:rgba(255,255,255,.97); backdrop-filter:blur(14px); border-top:1px solid var(--border); box-shadow:0 -8px 28px rgba(11,27,51,.08); display:grid; grid-template-columns:repeat(5,1fr); padding:6px 4px max(6px, env(safe-area-inset-bottom)); }
+    .bottom-nav a, .bottom-nav button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:50px; border-radius:10px; color:var(--muted); background:transparent; border:none; font-size:11px; font-weight:600; transition:.15s; }
+    .bottom-nav a.active { color:var(--navy); background:rgba(212,168,67,.13); }
+    .bottom-nav a.active svg { color:var(--gold); }
+    @media (min-width:768px) { .form-grid-2 { grid-template-columns:repeat(2,1fr); } .table-wrap { display:block; } .mobile-only { display:none; } .topbar { padding:12px 24px; } .content { padding:26px 26px calc(92px + env(safe-area-inset-bottom)); } }
+    @media (min-width:1024px) { .sidebar { position:sticky; top:0; height:100dvh; transform:none; flex-shrink:0; } .sidebar-overlay, .menu-btn, .sb-close, .bottom-nav { display:none !important; } .content { padding:28px 32px 56px; } }
+.ticker-wrap{overflow:hidden;background:var(--navy-deep);color:#fff;padding:10px 0;border-bottom:1px solid rgba(212,168,67,.22);width:100%}.ticker-track{display:flex;width:max-content;animation:tick 34s linear infinite}.tick-group{display:flex;align-items:center;gap:30px;padding-right:30px;white-space:nowrap;font-size:13px}.tick{display:inline-flex;align-items:center;gap:7px}.tick-sym{color:var(--gold-2);font-weight:700}.tick-price{color:#E2E8F0}.tick-chg{font-weight:600;font-size:12px}@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}.bal-hero{background:radial-gradient(circle at 90% 10%, rgba(212,168,67,.28), transparent 46%),linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 52%, var(--navy-2) 100%);color:#fff;border-radius:22px;padding:24px 20px;border:1px solid rgba(212,168,67,.34);box-shadow:0 20px 48px rgba(11,27,51,.22)}.bal-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2);font-weight:600}.bal-fig{font-size:clamp(34px,8.5vw,54px);font-weight:700;color:#fff;letter-spacing:-.025em;margin:10px 0 6px}.bal-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:rgba(226,232,240,.82);margin-bottom:22px}.acct-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;font-size:12px;min-height:32px;cursor:pointer}.qa-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}.qa-tile{background:#fff;border:1px solid rgba(11,27,51,.07);border-radius:16px;padding:18px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:600;font-size:14px;color:var(--navy);box-shadow:var(--shadow)}.qa-ico{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg, rgba(11,27,51,.06), rgba(212,168,67,.16));color:var(--navy);display:flex;align-items:center;justify-content:center}.tx-item{padding:14px 0;border-bottom:1px solid var(--border)}.tx-item:last-child{border-bottom:none}.tx-ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}@media(min-width:768px){.bal-hero{padding:32px 30px}.qa-grid{grid-template-columns:repeat(5,1fr);gap:14px}}</style>
+</head>
+<body>
+  <div class="sidebar-overlay" data-sidebar-overlay></div>
+  <div class="shell">
+    <aside class="sidebar" data-sidebar>
+      <div class="brand">
+        <div class="brand-left"><svg class="brand-crest" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="cg7" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FDF3D1"/><stop offset="48%" stop-color="#D4A843"/><stop offset="100%" stop-color="#916818"/></linearGradient></defs><polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="rgba(212,168,67,0.11)" stroke="url(#cg7)" stroke-width="2.2"/><polygon points="32,11 49.5,21 49.5,43 32,53 14.5,43 14.5,21" fill="none" stroke="url(#cg7)" stroke-width="1" opacity="0.45"/><path d="M40.5 23.8C38.4 21.1 35.3 19.6 31.7 19.6C25 19.6 20 24.8 20 32C20 39.2 25 44.4 31.7 44.4C35.5 44.4 38.7 42.7 40.8 39.8" stroke="url(#cg7)" stroke-width="3.4" stroke-linecap="round"/><polygon points="32.5,27 37.5,32 32.5,37 27.5,32" fill="url(#cg7)"/></svg><div><div class="brand-title">Capitaiora</div><div class="brand-sub">Private Banking</div></div></div>
+        <button type="button" class="sb-close" data-sidebar-close aria-label="Close navigation"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <nav class="nav" aria-label="Primary Navigation">
+        <a href="dashboard.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="9.5" rx="2" fill="currentColor" fill-opacity="0.14"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="2"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="2" fill="currentColor" fill-opacity="0.14"/><rect x="3" y="15.5" width="7.5" height="5.5" rx="2"/></svg><span>Dashboard</span></a>
+        <a href="fund.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" fill="currentColor" fill-opacity="0.14"/><path d="M12 8v8M8 12h8"/></svg><span>Fund Account</span></a>
+        <a href="transfer.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="currentColor" fill-opacity="0.1" stroke="none"/><path d="M17 2.5L21 6.5L17 10.5"/><path d="M3 10.5V8.5a2 2 0 0 1 2-2h16"/><path d="M7 21.5L3 17.5L7 13.5"/><path d="M21 13.5v2a2 2 0 0 1-2 2H3"/></svg><span>Transfer</span></a>
+        <a href="loan.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10L12 4l9 6H3z" fill="currentColor" fill-opacity="0.16"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M2.5 21h19M4 18h16"/></svg><span>Loans</span></a>
+        <a href="card.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3" fill="currentColor" fill-opacity="0.13"/><line x1="2" y1="9.5" x2="22" y2="9.5"/><line x1="6" y1="15" x2="10.5" y2="15"/><circle cx="17.5" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg><span>Virtual Cards</span></a>
+        <a href="invest.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><span>Investments</span></a>
+        <a href="deposit.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.5v4A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-4" fill="currentColor" fill-opacity="0.12"/><path d="M12 3v12.5"/><polyline points="7.5 11 12 15.5 16.5 11"/></svg><span>Deposit</span></a>
+        <a href="statement.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5A2.5 2.5 0 0 0 4 5v14a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 19V8.5L14 2.5z" fill="currentColor" fill-opacity="0.13"/><polyline points="14 2.5 14 8.5 20 8.5"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="16.8" x2="13.5" y2="16.8"/></svg><span>Statements</span></a>
+        <a href="support.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20.8l1.8-5.4A8.5 8.5 0 1 1 21 11.5z" fill="currentColor" fill-opacity="0.14"/><circle cx="9" cy="11.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="12" cy="11.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="15" cy="11.5" r="0.9" fill="currentColor" stroke="none"/></svg><span>Support</span></a>
+        <a href="profile.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="4" fill="currentColor" fill-opacity="0.16"/><path d="M4 20.5a8 8 0 0 1 16 0" fill="currentColor" fill-opacity="0.1"/></svg><span>Profile</span></a>
+        <div class="nav-foot"><button type="button" onclick="logout()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Sign Out</span></button></div>
+      </nav>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:9px;position:relative;min-width:0">
+          <button type="button" class="btn btn-ghost btn-icon menu-btn" data-sidebar-toggle aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3.5" y1="6.5" x2="20.5" y2="6.5"/><line x1="3.5" y1="12" x2="20.5" y2="12"/><line x1="3.5" y1="17.5" x2="16.5" y2="17.5"/></svg></button>
+          <button type="button" class="avatar" data-profile-avatar aria-label="Profile menu">CA</button>
+          <div class="profile-menu" data-profile-menu>
+            <a href="profile.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="4" fill="currentColor" fill-opacity="0.16"/><path d="M4 20.5a8 8 0 0 1 16 0" fill="currentColor" fill-opacity="0.1"/></svg><span>Edit Profile &amp; Photo</span></a>
+            <a href="statement.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5A2.5 2.5 0 0 0 4 5v14a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 19V8.5L14 2.5z" fill="currentColor" fill-opacity="0.13"/><polyline points="14 2.5 14 8.5 20 8.5"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="16.8" x2="13.5" y2="16.8"/></svg><span>Official Statement</span></a>
+            <button type="button" onclick="logout()" style="color:var(--danger)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Sign Out</span></button>
+          </div>
+          <span style="font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(15px,4vw,18px);letter-spacing:.06em;color:var(--navy);white-space:nowrap">CAPITAIORA</span>
+        </div>
+        <select id="topbar-currency" class="cur-select" aria-label="Display currency"><option value="USD">USD $</option></select>
+      </header>
+      <div class="ticker-wrap" aria-label="Live Market Ticker"><div class="ticker-track" id="ticker"><div class="tick-group"><span class="tick">Connecting live market feed...</span></div></div></div>
+      <main class="content">
+    <div id="frozen-alert" class="frozen-banner hidden"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5L20 6v6c0 5.2-3.4 8.8-8 10.5C7.4 20.8 4 17.2 4 12V6l8-3.5z" fill="currentColor" fill-opacity="0.15"/><polyline points="9 12.2 11.2 14.4 15.5 9.8"/></svg><span>Your account is currently frozen. Outgoing transfers are paused — contact concierge support for assistance.</span></div>
+    <section class="bal-hero">
+      <div class="flex-between">
+        <div><div class="bal-label">Available Balance</div><div class="caption" id="greeting" style="color:rgba(226,232,240,.72);margin-top:2px">Private Account</div></div>
+        <button type="button" class="btn btn-sm" id="eye-btn" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.18)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12s4-7.5 10.5-7.5S22.5 12 22.5 12s-4 7.5-10.5 7.5S1.5 12 1.5 12z" fill="currentColor" fill-opacity="0.1"/><circle cx="12" cy="12" r="3"/></svg><span>Hide</span></button>
+      </div>
+      <div class="bal-fig" id="bal-val">$0.00</div>
+      <div class="bal-meta"><span id="bal-other">USD Primary Account</span><button type="button" class="acct-chip" id="copy-acct"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2.5" fill="currentColor" fill-opacity="0.12"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="acct-num">Acct #—</span></button></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="fund.html" class="btn btn-gold"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Add Money</span></a>
+        <a href="transfer.html" class="btn" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.22)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z" fill="currentColor" fill-opacity="0.16"/></svg><span>Send Money</span></a>
+      </div>
+    </section>
+    <section class="qa-grid">
+      <a href="transfer.html" class="qa-tile"><div class="qa-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="currentColor" fill-opacity="0.1" stroke="none"/><path d="M17 2.5L21 6.5L17 10.5"/><path d="M3 10.5V8.5a2 2 0 0 1 2-2h16"/><path d="M7 21.5L3 17.5L7 13.5"/><path d="M21 13.5v2a2 2 0 0 1-2 2H3"/></svg></div><span>Transfer</span></a>
+      <a href="loan.html" class="qa-tile"><div class="qa-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10L12 4l9 6H3z" fill="currentColor" fill-opacity="0.16"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M2.5 21h19M4 18h16"/></svg></div><span>Loan</span></a>
+      <a href="card.html" class="qa-tile"><div class="qa-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3" fill="currentColor" fill-opacity="0.13"/><line x1="2" y1="9.5" x2="22" y2="9.5"/><line x1="6" y1="15" x2="10.5" y2="15"/><circle cx="17.5" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg></div><span>Virtual Cards</span></a>
+      <a href="invest.html" class="qa-tile"><div class="qa-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div><span>Invest (BTC)</span></a>
+      <a href="deposit.html" class="qa-tile"><div class="qa-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.5v4A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-4" fill="currentColor" fill-opacity="0.12"/><path d="M12 3v12.5"/><polyline points="7.5 11 12 15.5 16.5 11"/></svg></div><span>Deposit</span></a>
+    </section>
+    <section class="card">
+      <div class="flex-between" style="margin-bottom:14px"><h3>Recent Activity</h3><a href="statement.html" style="font-size:13px;font-weight:600;color:var(--navy)">View Full Statement →</a></div>
+      <div id="recent-list"><div class="skeleton" style="margin-bottom:12px"></div><div class="skeleton"></div></div>
+    </section>
+    </main>
+    </div>
+  </div>
+  <nav class="bottom-nav" aria-label="Quick Mobile Navigation">
+    <a href="dashboard.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="9.5" rx="2" fill="currentColor" fill-opacity="0.14"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="2"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="2" fill="currentColor" fill-opacity="0.14"/><rect x="3" y="15.5" width="7.5" height="5.5" rx="2"/></svg><span>Home</span></a>
+    <a href="transfer.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="currentColor" fill-opacity="0.1" stroke="none"/><path d="M17 2.5L21 6.5L17 10.5"/><path d="M3 10.5V8.5a2 2 0 0 1 2-2h16"/><path d="M7 21.5L3 17.5L7 13.5"/><path d="M21 13.5v2a2 2 0 0 1-2 2H3"/></svg><span>Transfer</span></a>
+    <a href="card.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3" fill="currentColor" fill-opacity="0.13"/><line x1="2" y1="9.5" x2="22" y2="9.5"/><line x1="6" y1="15" x2="10.5" y2="15"/><circle cx="17.5" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg><span>Cards</span></a>
+    <a href="statement.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5A2.5 2.5 0 0 0 4 5v14a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 19V8.5L14 2.5z" fill="currentColor" fill-opacity="0.13"/><polyline points="14 2.5 14 8.5 20 8.5"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="16.8" x2="13.5" y2="16.8"/></svg><span>Statement</span></a>
+    <button type="button" data-sidebar-toggle><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3.5" y1="6.5" x2="20.5" y2="6.5"/><line x1="3.5" y1="12" x2="20.5" y2="12"/><line x1="3.5" y1="17.5" x2="16.5" y2="17.5"/></svg><span>Menu</span></button>
+  </nav>
+  <script src="config.js"></script>
+  <script>
+    (async function(){
+      if(!requireAuth())return; initSidebar(); initTicker(document.getElementById("ticker"));
+      let state={user:null,bal:{USD:0,currency:"USD",display:0},hidden:false};
+      function renderBal(){
+        const c=state.user?.currency||state.bal.currency||"USD";
+        const amt=convertFromUSD(state.bal.USD,c);
+        document.getElementById("bal-val").textContent=state.hidden?"••••••••":formatMoney(amt,c);
+        document.getElementById("bal-other").textContent=state.hidden?"Balance hidden":(c==="USD"?"USD Primary Ledger":c+" Ledger · USD Equiv: "+formatMoney(state.bal.USD,"USD"));
+        document.getElementById("acct-num").textContent="Acct #"+(state.user?.accountNumber||"—");
+      }
+      try{
+        const [prof,bal,stmt]=await Promise.all([apiRequest("PROFILE"),apiRequest("BALANCE"),apiRequest("STATEMENT","GET",null,{query:{limit:5}})]);
+        state.user=prof.user||prof;state.bal=bal;if(!ensurePinConfigured(state.user))return;
+        if(bal.rates)updateLiveRates(bal.rates);
+        initProfileMenu(state.user);
+        initCurrencySwitcher(state.user.currency||"USD",(r)=>{state.user.currency=r.currency;state.bal.USD=r.USD;renderBal();});
+        if(state.user.status==="frozen")document.getElementById("frozen-alert").classList.remove("hidden");
+        document.getElementById("greeting").textContent="Welcome, "+(state.user.fullName||"Client");
+        renderBal();
+        const rows=stmt.transactions||[],box=document.getElementById("recent-list");
+        if(!rows.length){box.innerHTML='<div class="empty-state"><p>No transactions yet. Your activity will appear here.</p></div>';}
+        else{box.innerHTML=rows.map(tx=>{const out=tx.direction==="debit"||tx.type==="transfer",sign=out?"−":"+",col=out?"var(--danger)":"var(--success)",bg=out?"rgba(220,38,38,.09)":"rgba(5,150,105,.1)";const arr=out?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><line x1="17" y1="7" x2="7" y2="17"/><polyline points="17 17 7 17 7 7"/></svg>';const desc=tx.narration||tx.recipient?.name||(tx.type.charAt(0).toUpperCase()+tx.type.slice(1));const msg=tx.adminMessage||tx.adminReason||"";return '<div class="tx-item" onclick="goTo(\'statement.html\')" style="cursor:pointer"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div style="display:flex;align-items:center;gap:12px;min-width:0"><div class="tx-ico" style="background:'+bg+'">'+arr+'</div><div style="min-width:0"><strong style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+escapeHtml(desc)+'</strong><div class="caption">'+formatDate(tx.createdAt)+" · "+escapeHtml(tx.reference)+'</div></div></div><div style="text-align:right;flex-shrink:0"><div style="font-weight:700;color:'+col+'">'+sign+formatMoney(tx.amount,tx.currency)+'</div>'+statusBadge(tx.status)+'</div></div>'+(msg?'<div class="notice-box '+tx.status+'"><span class="notice-label">Bank Notice</span>'+escapeHtml(msg)+'</div>':'')+'</div>';}).join("");}
+      }catch(err){toast(err.message,"danger");}
+      document.getElementById("copy-acct").addEventListener("click",()=>{if(state.user?.accountNumber)copyText(state.user.accountNumber,"Account number");});
+      document.getElementById("eye-btn").addEventListener("click",()=>{state.hidden=!state.hidden;document.querySelector("#eye-btn span").textContent=state.hidden?"Show":"Hide";renderBal();});
+      
+    })();
+    </script>
+</body>
+</html>

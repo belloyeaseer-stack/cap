@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1B33" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%228%22%20y1%3D%226%22%20x2%3D%2256%22%20y2%3D%2258%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FDF3D1%22/%3E%3Cstop%20offset%3D%220.48%22%20stop-color%3D%22%23D4A843%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238F6717%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23050C18%22/%3E%3Cpolygon%20points%3D%2232%2C7%2054%2C19.5%2054%2C44.5%2032%2C57%2010%2C44.5%2010%2C19.5%22%20fill%3D%22rgba%28212%2C168%2C67%2C0.12%29%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%222.6%22/%3E%3Cpolygon%20points%3D%2232%2C14%2047%2C22.5%2047%2C41.5%2032%2C50%2017%2C41.5%2017%2C22.5%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%221.2%22%20opacity%3D%220.55%22/%3E%3Cpath%20d%3D%22M39.5%2024.5C37.6%2022.1%2034.8%2020.8%2031.6%2020.8C25.5%2020.8%2021%2025.5%2021%2032C21%2038.5%2025.5%2043.2%2031.6%2043.2C35%2043.2%2037.9%2041.7%2039.8%2039.2%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22/%3E%3Cpolygon%20points%3D%2232%2C27.5%2036.5%2C32%2032%2C36.5%2027.5%2C32%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E" />
+  <title>Private Wealth Investments · Capitaiora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+
+    :root { --navy:#0B1B33; --navy-deep:#050C18; --navy-2:#14305A; --gold:#D4A843; --gold-2:#FBF0C9; --bg:#F3F5F9; --surface:#FFFFFF; --text:#0F172A; --muted:#64748B; --border:#E2E8F0; --success:#059669; --danger:#DC2626; --warning:#D97706; --radius:16px; --shadow:0 4px 24px rgba(11,27,51,.06); }
+    * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+    html, body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased; overflow-x:hidden; min-height:100dvh; max-width:100%; }
+    a { color:inherit; text-decoration:none; }
+    button, input, select, textarea { font:inherit; }
+    button { cursor:pointer; min-height:48px; touch-action:manipulation; }
+    h1 { font-size:clamp(22px,3.6vw,30px); font-weight:700; color:var(--navy); letter-spacing:-.015em; }
+    h2 { font-size:clamp(18px,2.8vw,22px); font-weight:600; color:var(--navy); }
+    h3 { font-size:16px; font-weight:600; color:var(--navy); }
+    .caption { font-size:12px; color:var(--muted); } .muted { color:var(--muted); }
+    .page-head { margin-bottom:20px; } .page-head p { color:var(--muted); font-size:14px; margin-top:4px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 20px; border-radius:12px; border:1px solid transparent; font-weight:600; font-size:14px; transition:all .15s ease; white-space:nowrap; }
+    .btn:active { transform:scale(.985); } .btn:disabled { opacity:.6; cursor:not-allowed; }
+    .btn-full { width:100%; } .btn-sm { min-height:42px; padding:0 14px; font-size:13px; } .btn-icon { min-width:48px; min-height:48px; padding:0; }
+    .btn-primary { background:linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color:#fff; box-shadow:0 6px 18px rgba(11,27,51,.16); }
+    .btn-gold { background:linear-gradient(135deg, var(--gold) 0%, #BC8C26 100%); color:var(--navy); box-shadow:0 6px 18px rgba(212,168,67,.25); }
+    .btn-ghost { background:#fff; border-color:var(--border); color:var(--navy); }
+    .btn-danger { background:var(--danger); color:#fff; }
+    .card { background:var(--surface); border:1px solid rgba(11,27,51,.07); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); min-width:0; }
+    .input-group { display:flex; flex-direction:column; gap:6px; margin-bottom:15px; }
+    .label { font-size:13px; font-weight:600; color:var(--navy); }
+    .input { width:100%; min-height:48px; padding:12px 14px; border:1px solid #CBD5E1; border-radius:12px; background:#fff; color:var(--text); outline:none; font-size:16px; transition:border-color .15s, box-shadow .15s; }
+    .input:focus { border-color:var(--navy); box-shadow:0 0 0 3px rgba(11,27,51,.09); }
+    textarea.input { min-height:96px; resize:vertical; }
+    .error-text { font-size:12px; color:var(--danger); }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+    .chip { min-height:40px; padding:0 14px; border-radius:999px; border:1px solid var(--border); background:#F8FAFC; color:var(--navy); font-size:13px; font-weight:600; }
+    .badge { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; text-transform:capitalize; white-space:nowrap; }
+    .badge-dot { width:6px; height:6px; border-radius:50%; background:currentColor; }
+    .badge-pending, .badge-warning { background:rgba(217,119,6,.12); color:#B45309; }
+    .badge-success { background:rgba(5,150,105,.12); color:#047857; }
+    .badge-danger { background:rgba(220,38,38,.12); color:#B91C1C; }
+    .badge-muted { background:rgba(100,116,139,.14); color:#475569; }
+    .kpi-card { background:var(--surface); border:1px solid rgba(11,27,51,.07); border-radius:var(--radius); padding:16px 18px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:5px; }
+    .kpi-label { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; }
+    .kpi-value { font-size:clamp(20px,3vw,26px); font-weight:700; color:var(--navy); }
+    .empty-state { text-align:center; padding:36px 16px; color:var(--muted); }
+    .empty-ico { width:54px; height:54px; border-radius:16px; margin:0 auto 12px; background:rgba(11,27,51,.05); color:var(--navy); display:flex; align-items:center; justify-content:center; }
+    .skeleton { background:linear-gradient(90deg,#E2E8F0 25%,#F1F5F9 50%,#E2E8F0 75%); background-size:200% 100%; animation:sh 1.2s infinite; border-radius:10px; height:22px; }
+    @keyframes sh { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+    .table-wrap { display:none; width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    .table { width:100%; border-collapse:collapse; font-size:14px; min-width:660px; }
+    .table th, .table td { text-align:left; padding:13px 14px; border-bottom:1px solid var(--border); vertical-align:middle; }
+    .table th { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; background:#F8FAFC; }
+    .table tbody tr:hover { background:#F8FAFC; }
+    .stack-list { display:flex; flex-direction:column; gap:12px; }
+    .stack-card { background:#F8FAFC; border:1px solid var(--border); border-radius:14px; padding:14px 16px; display:flex; flex-direction:column; gap:6px; }
+    .stack-row { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+    .flex-between { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .form-grid { display:grid; grid-template-columns:1fr; gap:0 16px; }
+    .tabs { display:grid; grid-template-columns:repeat(auto-fit,minmax(108px,1fr)); gap:6px; background:#EEF2F6; padding:5px; border-radius:14px; margin-bottom:20px; }
+    .tab-btn { border:none; background:transparent; border-radius:10px; font-weight:600; font-size:14px; color:var(--muted); transition:.15s; }
+    .tab-btn.active { background:var(--navy); color:#fff; box-shadow:0 4px 12px rgba(11,27,51,.18); }
+    .tab-panel { display:none; } .tab-panel.active { display:block; }
+    .hidden { display:none !important; }
+    .copy-btn { display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:0 10px; border-radius:8px; border:1px solid var(--border); background:#fff; color:var(--navy); font-size:12px; font-weight:600; }
+    .frozen-banner { background:rgba(220,38,38,.1); border:1px solid rgba(220,38,38,.35); color:#991B1B; padding:12px 16px; border-radius:14px; font-size:13px; font-weight:600; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+    .notice-box { margin-top:6px; padding:10px 12px; border-radius:10px; font-size:12.5px; line-height:1.45; border-left:3px solid var(--navy); background:#F1F5F9; color:#1E293B; }
+    .notice-box.approved { border-left-color:#059669; background:rgba(5,150,105,.08); color:#065F46; }
+    .notice-box.rejected { border-left-color:#DC2626; background:rgba(220,38,38,.08); color:#991B1B; }
+    .notice-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; opacity:.8; display:block; margin-bottom:2px; }
+    .shell { display:flex; min-height:100dvh; width:100%; max-width:100%; overflow-x:hidden; }
+    .sidebar { position:fixed; top:0; left:0; bottom:0; width:272px; background:linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%); color:#fff; padding:max(18px,env(safe-area-inset-top)) 14px max(20px,env(safe-area-inset-bottom)); display:flex; flex-direction:column; transform:translateX(-100%); transition:transform .24s cubic-bezier(.16,1,.3,1); z-index:8000; overflow-y:auto; border-right:1px solid rgba(212,168,67,.18); }
+    .sidebar.open { transform:translateX(0); }
+    .sidebar-overlay { position:fixed; inset:0; background:rgba(5,12,24,.68); backdrop-filter:blur(3px); z-index:7900; display:none; }
+    .sidebar-overlay.open { display:block; }
+    .brand { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:2px 8px 18px; border-bottom:1px solid rgba(255,255,255,.09); margin-bottom:14px; }
+    .brand-left { display:flex; align-items:center; gap:11px; }
+    .brand-crest { width:40px; height:40px; flex-shrink:0; }
+    .brand-title { font-family:'Playfair Display',Georgia,serif; font-size:18px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#fff; }
+    .brand-sub { font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-2); }
+    .sb-close { width:40px; height:40px; min-height:40px; border-radius:10px; border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.06); color:#fff; display:flex; align-items:center; justify-content:center; }
+    .nav { display:flex; flex-direction:column; gap:4px; flex:1; }
+    .nav a, .nav button { display:flex; align-items:center; gap:12px; min-height:48px; padding:0 14px; border-radius:12px; color:rgba(226,232,240,.84); background:transparent; border:none; text-align:left; width:100%; font-weight:500; font-size:14px; transition:all .15s; }
+    .nav a:hover, .nav button:hover { background:rgba(255,255,255,.07); color:#fff; }
+    .nav a.active { background:linear-gradient(90deg, rgba(212,168,67,.24), rgba(212,168,67,.06)); color:var(--gold-2); font-weight:600; box-shadow:inset 3px 0 0 var(--gold); }
+    .nav-foot { margin-top:auto; padding-top:12px; border-top:1px solid rgba(255,255,255,.09); }
+    .main { flex:1; min-width:0; display:flex; flex-direction:column; }
+    .topbar { position:sticky; top:0; z-index:5000; background:rgba(255,255,255,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:max(10px,env(safe-area-inset-top)) 14px 10px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .avatar { width:40px; height:40px; min-height:40px; border-radius:50%; background:linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color:var(--gold-2); font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; border:2px solid rgba(212,168,67,.6); cursor:pointer; flex-shrink:0; overflow:hidden; padding:0; }
+    .profile-menu { position:absolute; top:54px; left:0; background:#fff; border:1px solid var(--border); border-radius:14px; box-shadow:0 16px 40px rgba(11,27,51,.16); padding:8px; display:none; min-width:190px; z-index:6000; }
+    .profile-menu.open { display:flex; flex-direction:column; gap:4px; }
+    .profile-menu a, .profile-menu button { min-height:44px; padding:0 12px; display:flex; align-items:center; gap:10px; border-radius:10px; border:none; background:transparent; text-align:left; font-size:14px; font-weight:500; }
+    .cur-switch { display:inline-flex; background:#EEF2F6; border:1px solid var(--border); border-radius:11px; padding:3px; flex-shrink:0; }
+    .cur-switch button { min-height:38px; min-width:44px; border:none; border-radius:8px; background:transparent; font-size:12px; font-weight:700; color:var(--muted); transition:.15s; }
+    .cur-select{min-height:40px;max-width:112px;padding:0 10px;border-radius:11px;border:1px solid var(--border);background:var(--navy);color:var(--gold-2);font-size:13px;font-weight:700;outline:none;cursor:pointer;flex-shrink:0}
+    .cur-switch button.active { background:var(--navy); color:var(--gold-2); box-shadow:0 2px 8px rgba(11,27,51,.2); }
+    .content { padding:18px 14px calc(86px + env(safe-area-inset-bottom)); width:100%; max-width:1220px; margin:0 auto; }
+    .bottom-nav { position:fixed; left:0; right:0; bottom:0; z-index:6500; background:rgba(255,255,255,.97); backdrop-filter:blur(14px); border-top:1px solid var(--border); box-shadow:0 -8px 28px rgba(11,27,51,.08); display:grid; grid-template-columns:repeat(5,1fr); padding:6px 4px max(6px, env(safe-area-inset-bottom)); }
+    .bottom-nav a, .bottom-nav button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:50px; border-radius:10px; color:var(--muted); background:transparent; border:none; font-size:11px; font-weight:600; transition:.15s; }
+    .bottom-nav a.active { color:var(--navy); background:rgba(212,168,67,.13); }
+    .bottom-nav a.active svg { color:var(--gold); }
+    @media (min-width:768px) { .form-grid-2 { grid-template-columns:repeat(2,1fr); } .table-wrap { display:block; } .mobile-only { display:none; } .topbar { padding:12px 24px; } .content { padding:26px 26px calc(92px + env(safe-area-inset-bottom)); } }
+    @media (min-width:1024px) { .sidebar { position:sticky; top:0; height:100dvh; transform:none; flex-shrink:0; } .sidebar-overlay, .menu-btn, .sb-close, .bottom-nav { display:none !important; } .content { padding:28px 32px 56px; } }
+
+    .inv-hero {
+      background:radial-gradient(circle at 86% 12%, rgba(212,168,67,.3), transparent 46%),
+                 linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 54%, var(--navy-2) 100%);
+      color:#fff; border-radius:22px; padding:26px 22px; border:1px solid rgba(212,168,67,.38);
+      margin-bottom:20px; box-shadow:0 22px 52px rgba(11,27,51,.24);
+    }
+    .hero-tag { display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px; background:rgba(212,168,67,.16); border:1px solid rgba(212,168,67,.4); color:var(--gold-2); font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:10px; }
+    .btc-desk-bar {
+      margin-top:18px; padding:14px 16px; border-radius:16px;
+      background:rgba(5,12,24,.62); border:1px solid rgba(212,168,67,.3);
+      display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
+    }
+    .btc-code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; color:#FBF0C9; word-break:break-all; }
+    /* Return Tier Schedule ($200 -> $1,000 & Increments) */
+    .tier-wrap { background:#fff; border:1px solid rgba(11,27,51,.08); border-radius:20px; padding:20px; box-shadow:var(--shadow); margin-bottom:22px; }
+    .tier-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:14px; }
+    .tier-tile {
+      background:linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+      border:1px solid var(--border); border-radius:15px; padding:14px 12px;
+      text-align:left; cursor:pointer; transition:all .15s; display:flex; flex-direction:column; gap:4px;
+    }
+    .tier-tile:hover, .tier-tile.active { border-color:var(--gold); background:linear-gradient(135deg, rgba(11,27,51,.03), rgba(212,168,67,.14)); transform:translateY(-1px); }
+    .tier-in { font-size:13px; font-weight:600; color:var(--muted); }
+    .tier-out { font-size:19px; font-weight:800; color:var(--navy); }
+    .tier-roi { font-size:11px; font-weight:700; color:var(--success); }
+    .sim-bar {
+      margin-top:16px; padding:16px; border-radius:16px;
+      background:linear-gradient(135deg, #071326 0%, #102648 100%); color:#fff;
+      display:grid; grid-template-columns:1fr; gap:12px; align-items:center;
+      border:1px solid rgba(212,168,67,.32);
+    }
+    .sim-metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+    .sim-box { background:rgba(255,255,255,.06); border-radius:12px; padding:10px 12px; }
+    .sim-lbl { font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:#CBD5E1; }
+    .sim-val { font-size:clamp(15px,3vw,20px); font-weight:800; color:var(--gold-2); margin-top:2px; }
+    /* Asset Investment Cards */
+    .asset-grid { display:grid; grid-template-columns:1fr; gap:16px; margin-bottom:24px; }
+    .asset-card {
+      background:#fff; border:1px solid rgba(11,27,51,.08); border-radius:20px; padding:20px;
+      box-shadow:var(--shadow); display:flex; flex-direction:column; gap:14px; transition:all .16s;
+    }
+    .asset-card:hover { transform:translateY(-2px); border-color:var(--gold); box-shadow:0 14px 32px rgba(11,27,51,.1); }
+    .asset-badge { width:46px; height:46px; border-radius:14px; background:linear-gradient(135deg, var(--navy), var(--navy-2)); color:var(--gold-2); font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .asset-badge.crypto { background:linear-gradient(135deg, #1E190C, #9A721E); color:#FBF0C9; }
+    .meta-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; background:#F8FAFC; border:1px solid var(--border); border-radius:13px; padding:10px; }
+    .meta-cell { display:flex; flex-direction:column; gap:2px; }
+    .meta-k { font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; }
+    .meta-v { font-size:13px; font-weight:700; color:var(--navy); }
+    .preview-strip { display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border-radius:12px; background:rgba(5,150,105,.08); border:1px solid rgba(5,150,105,.22); font-size:12.5px; color:#065F46; font-weight:600; }
+    /* Growth Timeline inside Modal */
+    .timeline { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:14px 0 16px; }
+    .tl-step { background:#F8FAFC; border:1px solid var(--border); border-radius:12px; padding:10px; text-align:center; }
+    .tl-step strong { display:block; font-size:12px; color:var(--navy); margin-bottom:2px; }
+    .tl-step span { font-size:11px; color:var(--muted); }
+    .btc-pay-box { background:#071326; color:#fff; border-radius:16px; padding:16px; border:1px solid rgba(212,168,67,.42); margin-bottom:16px; }
+    .btc-amt-big { font-size:24px; font-weight:800; color:var(--gold-2); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; margin:4px 0; }
+    .modal { position:fixed; inset:0; z-index:9000; display:none; align-items:center; justify-content:center; padding:16px; background:rgba(5,12,24,.76); backdrop-filter:blur(6px); }
+    .modal.open { display:flex; }
+    .modal-sheet { width:min(100%, 520px); background:#fff; color:var(--text); border-radius:22px; padding:24px; max-height:92dvh; overflow-y:auto; box-shadow:0 28px 72px rgba(0,0,0,.45); }
+    @media (min-width:600px) { .tier-grid { grid-template-columns:repeat(4,1fr); } }
+    @media (min-width:768px) { .asset-grid { grid-template-columns:repeat(2,1fr); } .sim-bar { grid-template-columns:220px 1fr; } }
+    @media (min-width:1100px) { .tier-grid { grid-template-columns:repeat(7,1fr); } .asset-grid { grid-template-columns:repeat(3,1fr); } }
+  </style>
+</head>
+<body>
+  <div class="sidebar-overlay" data-sidebar-overlay></div>
+  <div class="shell">
+    <aside class="sidebar" data-sidebar>
+      <div class="brand">
+        <div class="brand-left"><svg class="brand-crest" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="cg7" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FDF3D1"/><stop offset="48%" stop-color="#D4A843"/><stop offset="100%" stop-color="#916818"/></linearGradient></defs><polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="rgba(212,168,67,0.11)" stroke="url(#cg7)" stroke-width="2.2"/><polygon points="32,11 49.5,21 49.5,43 32,53 14.5,43 14.5,21" fill="none" stroke="url(#cg7)" stroke-width="1" opacity="0.45"/><path d="M40.5 23.8C38.4 21.1 35.3 19.6 31.7 19.6C25 19.6 20 24.8 20 32C20 39.2 25 44.4 31.7 44.4C35.5 44.4 38.7 42.7 40.8 39.8" stroke="url(#cg7)" stroke-width="3.4" stroke-linecap="round"/><polygon points="32.5,27 37.5,32 32.5,37 27.5,32" fill="url(#cg7)"/></svg><div><div class="brand-title">Capitaiora</div><div class="brand-sub">Private Banking</div></div></div>
+        <button type="button" class="sb-close" data-sidebar-close aria-label="Close navigation"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <nav class="nav" aria-label="Primary Navigation">
+        <a href="dashboard.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="9.5" rx="2" fill="currentColor" fill-opacity="0.14"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="2"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="2" fill="currentColor" fill-opacity="0.14"/><rect x="3" y="15.5" width="7.5" height="5.5" rx="2"/></svg><span>Dashboard</span></a>
+        <a href="fund.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" fill="currentColor" fill-opacity="0.14"/><path d="M12 8v8M8 12h8"/></svg><span>Fund Account</span></a>
+        <a href="transfer.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="currentColor" fill-opacity="0.1" stroke="none"/><path d="M17 2.5L21 6.5L17 10.5"/><path d="M3 10.5V8.5a2 2 0 0 1 2-2h16"/><path d="M7 21.5L3 17.5L7 13.5"/><path d="M21 13.5v2a2 2 0 0 1-2 2H3"/></svg><span>Transfer</span></a>
+        <a href="loan.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10L12 4l9 6H3z" fill="currentColor" fill-opacity="0.16"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M2.5 21h19M4 18h16"/></svg><span>Loans</span></a>
+        <a href="card.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3" fill="currentColor" fill-opacity="0.13"/><line x1="2" y1="9.5" x2="22" y2="9.5"/><line x1="6" y1="15" x2="10.5" y2="15"/><circle cx="17.5" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg><span>Virtual Cards</span></a>
+        <a href="invest.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><span>Investments</span></a>
+        <a href="deposit.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.5v4A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-4" fill="currentColor" fill-opacity="0.12"/><path d="M12 3v12.5"/><polyline points="7.5 11 12 15.5 16.5 11"/></svg><span>Deposit</span></a>
+        <a href="statement.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5A2.5 2.5 0 0 0 4 5v14a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 19V8.5L14 2.5z" fill="currentColor" fill-opacity="0.13"/><polyline points="14 2.5 14 8.5 20 8.5"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="16.8" x2="13.5" y2="16.8"/></svg><span>Statements</span></a>
+        <a href="support.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20.8l1.8-5.4A8.5 8.5 0 1 1 21 11.5z" fill="currentColor" fill-opacity="0.14"/><circle cx="9" cy="11.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="12" cy="11.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="15" cy="11.5" r="0.9" fill="currentColor" stroke="none"/></svg><span>Support</span></a>
+        <a href="profile.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="4" fill="currentColor" fill-opacity="0.16"/><path d="M4 20.5a8 8 0 0 1 16 0" fill="currentColor" fill-opacity="0.1"/></svg><span>Profile</span></a>
+        <div class="nav-foot"><button type="button" onclick="logout()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Sign Out</span></button></div>
+      </nav>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:9px;position:relative;min-width:0">
+          <button type="button" class="btn btn-ghost btn-icon menu-btn" data-sidebar-toggle aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3.5" y1="6.5" x2="20.5" y2="6.5"/><line x1="3.5" y1="12" x2="20.5" y2="12"/><line x1="3.5" y1="17.5" x2="16.5" y2="17.5"/></svg></button>
+          <button type="button" class="avatar" data-profile-avatar aria-label="Profile menu">CA</button>
+          <div class="profile-menu" data-profile-menu>
+            <a href="profile.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="4" fill="currentColor" fill-opacity="0.16"/><path d="M4 20.5a8 8 0 0 1 16 0" fill="currentColor" fill-opacity="0.1"/></svg><span>Edit Profile &amp; Photo</span></a>
+            <a href="statement.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5A2.5 2.5 0 0 0 4 5v14a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 19V8.5L14 2.5z" fill="currentColor" fill-opacity="0.13"/><polyline points="14 2.5 14 8.5 20 8.5"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="16.8" x2="13.5" y2="16.8"/></svg><span>Official Statement</span></a>
+            <button type="button" onclick="logout()" style="color:var(--danger)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Sign Out</span></button>
+          </div>
+          <span style="font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(15px,4vw,18px);letter-spacing:.06em;color:var(--navy);white-space:nowrap">CAPITAIORA</span>
+        </div>
+        <select id="topbar-currency" class="cur-select" aria-label="Display currency"><option value="USD">USD $</option></select>
+      </header>
+      <main class="content">
+        <!-- Hero & Payment Address -->
+        <section class="inv-hero">
+          <div class="flex-between">
+            <div>
+              <div class="hero-tag">● Institutional BTC Yield Desk</div>
+              <h1 style="color:#fff">Capitaiora Investments</h1>
+              <p class="caption" style="color:rgba(226,232,240,.84);margin-top:6px;max-width:580px;font-size:13.5px">
+                Allocate capital into Bitcoin, Tesla, NVIDIA, Apple, S&amp;P 500, and Swiss Gold with fixed maturity terms and transparent return multipliers — settled directly in Bitcoin (BTC).
+              </p>
+            </div>
+            <div style="text-align:right">
+              <div class="caption" style="color:var(--gold-2)">Live BTC Settlement Price</div>
+              <div id="live-btc-rate" style="font-size:24px;font-weight:800">$59,260.12</div>
+              <div id="roi-headline" class="caption" style="color:#34D399;font-weight:700;margin-top:2px">+400% Net Return (5x Payout)</div>
+            </div>
+          </div>
+
+          <div class="btc-desk-bar">
+            <div style="min-width:0;flex:1">
+              <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-2);font-weight:700;margin-bottom:3px">Official Investment BTC Payment Address</div>
+              <div class="btc-code" id="hero-btc-addr">Loading payment address...</div>
+            </div>
+            <button type="button" class="btn btn-gold btn-sm" id="hero-copy-btc">Copy BTC Address</button>
+          </div>
+        </section>
+
+        <!-- Transparent Return Schedule ($200 -> $1,000 Increments) & Interactive Simulator -->
+        <section class="tier-wrap">
+          <div class="flex-between">
+            <div>
+              <h3>Guaranteed Return Schedule &amp; Payout Calculator</h3>
+              <p class="caption" id="tier-subtitle">Invest $200 to earn $1,000 (+400% Net Profit / 500% Total Payout) and scale in $200 increments.</p>
+            </div>
+            <span class="badge badge-success" id="tier-roi-pill">500% Total Payout</span>
+          </div>
+
+          <div class="tier-grid" id="tier-grid"></div>
+
+          <div class="sim-bar">
+            <div>
+              <label style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold-2);font-weight:700;display:block;margin-bottom:6px">Simulate Your Amount</label>
+              <input class="input" type="number" id="sim-input" min="200" step="200" value="200" style="background:#0B1B33;color:#fff;border-color:rgba(212,168,67,.4);font-weight:700" />
+            </div>
+            <div class="sim-metrics">
+              <div class="sim-box"><div class="sim-lbl">Net Profit (<span id="sim-roi-lbl">+400%</span>)</div><div class="sim-val" style="color:#34D399" id="sim-profit">+$800.00</div></div>
+              <div class="sim-box"><div class="sim-lbl">Total Payout</div><div class="sim-val" id="sim-payout">$1,000.00</div></div>
+              <div class="sim-box"><div class="sim-lbl">BTC Equivalent</div><div class="sim-val" style="font-size:clamp(13px,2.4vw,16px);font-family:monospace" id="sim-btc">0.003375 BTC</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Category Filter Tabs -->
+        <div class="tabs" id="cat-tabs">
+          <button type="button" class="tab-btn active" data-cat="all">All Investments</button>
+          <button type="button" class="tab-btn" data-cat="crypto">Crypto Vaults</button>
+          <button type="button" class="tab-btn" data-cat="stock">US Equities</button>
+          <button type="button" class="tab-btn" data-cat="other">Indices &amp; Gold</button>
+        </div>
+
+        <!-- Investment Offerings Grid -->
+        <section class="asset-grid" id="asset-grid"><div class="skeleton" style="height:180px"></div><div class="skeleton" style="height:180px"></div></section>
+
+        <!-- Active / Pending Orders (Hidden cleanly when user has no investments yet) -->
+        <section class="card hidden" id="my-orders-section">
+          <div class="flex-between" style="margin-bottom:14px">
+            <div>
+              <h3>My Active &amp; Pending Investments</h3>
+              <p class="caption">Live verification status, maturity date, and expected return payout.</p>
+            </div>
+          </div>
+          <div id="my-inv-list"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <nav class="bottom-nav" aria-label="Quick Mobile Navigation">
+    <a href="dashboard.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="9.5" rx="2" fill="currentColor" fill-opacity="0.14"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="2"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="2" fill="currentColor" fill-opacity="0.14"/><rect x="3" y="15.5" width="7.5" height="5.5" rx="2"/></svg><span>Home</span></a>
+    <a href="transfer.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="currentColor" fill-opacity="0.1" stroke="none"/><path d="M17 2.5L21 6.5L17 10.5"/><path d="M3 10.5V8.5a2 2 0 0 1 2-2h16"/><path d="M7 21.5L3 17.5L7 13.5"/><path d="M21 13.5v2a2 2 0 0 1-2 2H3"/></svg><span>Transfer</span></a>
+    <a href="card.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3" fill="currentColor" fill-opacity="0.13"/><line x1="2" y1="9.5" x2="22" y2="9.5"/><line x1="6" y1="15" x2="10.5" y2="15"/><circle cx="17.5" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg><span>Cards</span></a>
+    <a href="statement.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5A2.5 2.5 0 0 0 4 5v14a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 19V8.5L14 2.5z" fill="currentColor" fill-opacity="0.13"/><polyline points="14 2.5 14 8.5 20 8.5"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="16.8" x2="13.5" y2="16.8"/></svg><span>Statement</span></a>
+    <button type="button" data-sidebar-toggle><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3.5" y1="6.5" x2="20.5" y2="6.5"/><line x1="3.5" y1="12" x2="20.5" y2="12"/><line x1="3.5" y1="17.5" x2="16.5" y2="17.5"/></svg><span>Menu</span></button>
+  </nav>
+
+  <!-- Investment Terms & BTC Checkout Modal -->
+  <div class="modal" id="inv-modal">
+    <div class="modal-sheet">
+      <div class="flex-between" style="margin-bottom:12px">
+        <div>
+          <h3 id="im-title">Investment Plan</h3>
+          <div class="caption" id="im-sub">Term &amp; Return Overview</div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('inv-modal')">Close</button>
+      </div>
+
+      <p id="im-about" style="font-size:13.5px;color:#475569;line-height:1.55;margin-bottom:12px"></p>
+
+      <div class="timeline">
+        <div class="tl-step"><strong>1. Pay in BTC</strong><span id="tl-step1">Send exact BTC</span></div>
+        <div class="tl-step"><strong>2. Active Term</strong><span id="tl-step2">14 Days Accrual</span></div>
+        <div class="tl-step"><strong>3. Full Payout</strong><span id="tl-step3" style="color:var(--success);font-weight:700">500% Return</span></div>
+      </div>
+
+      <form id="inv-order-form">
+        <input type="hidden" name="assetSymbol" />
+        <input type="hidden" name="assetName" />
+        <input type="hidden" name="category" />
+        <input type="hidden" name="assetPriceUSD" />
+        <input type="hidden" name="termDays" />
+        <input type="hidden" name="termLabel" />
+
+        <div class="chips" id="im-quick-chips"></div>
+
+        <div class="form-grid form-grid-2">
+          <div class="input-group">
+            <label class="label">Investment Amount</label>
+            <input class="input" type="number" step="0.01" min="1" name="amount" id="im-amount" required />
+          </div>
+          <div class="input-group">
+            <label class="label">Currency</label>
+            <select class="input" name="currency" id="im-cur"></select>
+          </div>
+        </div>
+
+        <div class="btc-pay-box">
+          <div class="flex-between" style="margin-bottom:8px">
+            <div>
+              <div class="caption" style="color:var(--gold-2);letter-spacing:.08em;text-transform:uppercase">Exact BTC to Send</div>
+              <div class="btc-amt-big" id="im-btc-calc">0.00000000 BTC</div>
+            </div>
+            <div style="text-align:right">
+              <div class="caption" style="color:#CBD5E1">Projected Payout</div>
+              <div id="im-payout-calc" style="font-size:20px;font-weight:800;color:#34D399">$1,000.00</div>
+              <div class="caption" id="im-profit-calc" style="color:#94A3B8">+$800.00 profit</div>
+            </div>
+          </div>
+          <div style="border-top:1px solid rgba(255,255,255,.12);padding-top:12px">
+            <div class="caption" style="color:var(--gold-2);margin-bottom:5px">Bitcoin Payment Address:</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+              <code id="im-btc-addr" style="word-break:break-all;font-size:12px;color:#fff">Loading...</code>
+              <button type="button" class="btn btn-gold btn-sm" id="im-cpy-btc" style="min-height:36px">Copy BTC</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="label">Bitcoin Transaction Hash (TXID) *</label>
+          <input class="input" name="txHash" placeholder="Paste your BTC transaction hash after payment" required />
+        </div>
+
+        <button type="submit" class="btn btn-gold btn-full">Authorize with 4-Digit PIN &amp; Invest</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    (async function(){
+      if(!requireAuth())return; initSidebar();
+      let currency="USD", btcPriceUSD=59260.12, catalog=[], payoutTiers=[], myInvestments=[], investBtcAddress="", activeCat="all";
+      let invCfg={ returnMultiplier:5, minInvestmentUSD:200, stepIncrementUSD:200, netRoiPercent:400, totalReturnPercent:500 };
+
+      function updateSimulator(){
+        const mult = Number(invCfg.returnMultiplier || 5);
+        const netPct = Math.round((mult - 1) * 100);
+        const valCur = Number(document.getElementById("sim-input").value || 0);
+        const usd = convertToUSD(valCur, currency);
+        const payoutCur = valCur * mult;
+        const profitCur = payoutCur - valCur;
+        const btc = btcPriceUSD > 0 ? (usd / btcPriceUSD) : 0;
+        document.getElementById("sim-roi-lbl").textContent = "+" + netPct + "%";
+        document.getElementById("sim-profit").textContent = "+" + formatMoney(profitCur, currency);
+        document.getElementById("sim-payout").textContent = formatMoney(payoutCur, currency);
+        document.getElementById("sim-btc").textContent = btc.toFixed(6) + " BTC";
+      }
+
+      function renderHeroAndTiers(){
+        const mult = Number(invCfg.returnMultiplier || 5);
+        const netPct = Math.round((mult - 1) * 100);
+        const totPct = Math.round(mult * 100);
+        const minCur = convertFromUSD(invCfg.minInvestmentUSD || 200, currency);
+        const sampleOut = minCur * mult;
+
+        document.getElementById("live-btc-rate").textContent = formatMoney(convertFromUSD(btcPriceUSD, currency), currency);
+        document.getElementById("roi-headline").textContent = "+" + netPct + "% Net Profit (" + totPct + "% Total Return)";
+        document.getElementById("tier-roi-pill").textContent = totPct + "% Total Payout";
+        document.getElementById("tier-subtitle").textContent =
+          "Invest " + formatMoney(minCur, currency) + " to receive " + formatMoney(sampleOut, currency) + " (+" + netPct + "% Net Profit) — scales seamlessly in increments of " + formatMoney(minCur, currency) + ".";
+        document.getElementById("hero-btc-addr").textContent = investBtcAddress || "Contact support for BTC address";
+
+        const tg = document.getElementById("tier-grid");
+        const tiers = payoutTiers.length ? payoutTiers : [200,400,600,800,1000,2000,5000].map(u=>({investUSD:u,payoutUSD:u*mult}));
+        tg.innerHTML = tiers.map((t, idx) => {
+          const inVal = convertFromUSD(t.investUSD, currency);
+          const outVal = convertFromUSD(t.payoutUSD, currency);
+          return '<button type="button" class="tier-tile '+(idx===0?"active":"")+'" data-sim-usd="'+t.investUSD+'">'+
+            '<span class="tier-in">Invest '+formatMoney(inVal, currency)+'</span>'+
+            '<span class="tier-out">Get '+formatMoney(outVal, currency)+'</span>'+
+            '<span class="tier-roi">+'+netPct+'% Profit</span>'+
+          '</button>';
+        }).join("");
+
+        tg.querySelectorAll(".tier-tile").forEach(btn => btn.addEventListener("click", () => {
+          tg.querySelectorAll(".tier-tile").forEach(x => x.classList.toggle("active", x === btn));
+          document.getElementById("sim-input").value = convertFromUSD(Number(btn.dataset.simUsd), currency);
+          updateSimulator();
+        }));
+
+        const simInp = document.getElementById("sim-input");
+        simInp.min = minCur;
+        simInp.step = minCur;
+        if (!simInp.dataset.touched) simInp.value = minCur;
+        updateSimulator();
+      }
+
+      function renderCatalog(){
+        const grid = document.getElementById("asset-grid");
+        const mult = Number(invCfg.returnMultiplier || 5);
+        const netPct = Math.round((mult - 1) * 100);
+        const minCur = convertFromUSD(invCfg.minInvestmentUSD || 200, currency);
+        const outCur = minCur * mult;
+
+        const filtered = catalog.filter(a => {
+          if(activeCat === "all") return true;
+          if(activeCat === "other") return a.category === "index" || a.category === "commodity";
+          return a.category === activeCat;
+        });
+
+        grid.innerHTML = filtered.map(a => {
+          const up = Number(a.changePercent||0) >= 0;
+          const priceDisp = formatMoney(convertFromUSD(a.price, currency), currency);
+          return '<article class="asset-card">'+
+            '<div class="flex-between">'+
+              '<div style="display:flex;align-items:center;gap:12px">'+
+                '<div class="asset-badge '+(a.category==="crypto"?"crypto":"")+'">'+escapeHtml(a.symbol)+'</div>'+
+                '<div><h3 style="margin:0">'+escapeHtml(a.name)+'</h3><span class="caption" style="text-transform:uppercase;letter-spacing:.06em">'+escapeHtml(a.riskLevel||a.category)+'</span></div>'+
+              '</div>'+
+              '<div style="text-align:right"><strong>'+priceDisp+'</strong><div style="font-size:12px;font-weight:700;color:'+(up?"var(--success)":"var(--danger)")+'">'+(up?"▲":"▼")+Math.abs(a.changePercent).toFixed(2)+'%</div></div>'+
+            '</div>'+
+            '<p style="font-size:13px;color:#475569;line-height:1.5;margin:0">'+escapeHtml(a.desc||"")+'</p>'+
+            '<div class="meta-grid">'+
+              '<div class="meta-cell"><span class="meta-k">Term</span><span class="meta-v">'+escapeHtml(a.termLabel||(a.termDays+" Days"))+'</span></div>'+
+              '<div class="meta-cell"><span class="meta-k">Net Return</span><span class="meta-v" style="color:var(--success)">+'+netPct+'%</span></div>'+
+              '<div class="meta-cell"><span class="meta-k">Min Entry</span><span class="meta-v">'+formatMoney(minCur, currency)+'</span></div>'+
+            '</div>'+
+            '<div class="preview-strip"><span>Example: '+formatMoney(minCur, currency)+' → '+formatMoney(outCur, currency)+'</span><span>Paid in BTC</span></div>'+
+            '<button type="button" class="btn btn-primary btn-sm btn-full" data-buy="'+escapeHtml(a.symbol)+'">View Terms &amp; Invest in BTC</button>'+
+          '</article>';
+        }).join("");
+
+        grid.querySelectorAll("[data-buy]").forEach(btn => btn.addEventListener("click", () => {
+          const asset = catalog.find(x => x.symbol === btn.dataset.buy);
+          if(asset) openBuyModal(asset);
+        }));
+      }
+
+      function renderMyInvestments(){
+        const sec = document.getElementById("my-orders-section");
+        const box = document.getElementById("my-inv-list");
+        if(!myInvestments.length){
+          sec.classList.add("hidden");
+          return;
+        }
+        sec.classList.remove("hidden");
+        box.innerHTML = '<div class="stack-list">'+myInvestments.map(inv => {
+          const invVal = convertFromUSD(inv.amountUSD||0, currency);
+          const expOut = convertFromUSD(inv.expectedPayoutUSD || (inv.amountUSD * (inv.multiplier||5)), currency);
+          const curVal = convertFromUSD(inv.currentValueUSD ?? inv.amountUSD ?? 0, currency);
+          const msg = inv.adminMessage || inv.adminReason || "";
+          return '<div class="stack-card">'+
+            '<div class="stack-row"><div><strong>'+escapeHtml(inv.assetName)+' ('+escapeHtml(inv.assetSymbol)+')</strong><div class="caption">'+escapeHtml(inv.termLabel||((inv.termDays||14)+" Days"))+' · '+formatDate(inv.createdAt)+' · '+escapeHtml(inv.reference)+'</div></div>'+statusBadge(inv.status)+'</div>'+
+            '<div class="stack-row"><span class="caption">Paid: <strong>'+formatMoney(invVal, currency)+'</strong> ('+inv.btcAmount+' BTC)</span><strong style="color:var(--success)">Expected Payout: '+formatMoney(expOut, currency)+'</strong></div>'+
+            '<div class="stack-row"><span class="caption">Current Value: '+formatMoney(curVal, currency)+'</span>'+(inv.maturityDate?'<span class="caption">Maturity: '+formatDate(inv.maturityDate)+'</span>':'')+'</div>'+
+            '<div class="caption" style="font-family:monospace;word-break:break-all">TXID: '+escapeHtml(inv.txHash)+'</div>'+
+            (msg?'<div class="notice-box '+inv.status+'"><span class="notice-label">Wealth Desk Notice</span>'+escapeHtml(msg)+'</div>':'')+
+          '</div>';
+        }).join("")+'</div>';
+      }
+
+      const form = document.getElementById("inv-order-form");
+      function updateModalCalc(){
+        const mult = Number(invCfg.returnMultiplier || 5);
+        const amt = Number(form.amount.value || 0);
+        const cur = form.currency.value || currency;
+        const usd = convertToUSD(amt, cur);
+        const btc = btcPriceUSD > 0 ? (usd / btcPriceUSD) : 0;
+        const payoutCur = amt * mult;
+        const profitCur = payoutCur - amt;
+        document.getElementById("im-btc-calc").textContent = btc.toFixed(8) + " BTC";
+        document.getElementById("im-payout-calc").textContent = formatMoney(payoutCur, cur);
+        document.getElementById("im-profit-calc").textContent = "+" + formatMoney(profitCur, cur) + " net profit";
+      }
+      form.amount.addEventListener("input", updateModalCalc);
+      form.currency.addEventListener("change", updateModalCalc);
+
+      function openBuyModal(asset){
+        const mult = Number(invCfg.returnMultiplier || 5);
+        const totPct = Math.round(mult * 100);
+        form.reset();
+        form.assetSymbol.value = asset.symbol;
+        form.assetName.value = asset.name;
+        form.category.value = asset.category;
+        form.assetPriceUSD.value = asset.price;
+        form.termDays.value = asset.termDays || 14;
+        form.termLabel.value = asset.termLabel || ((asset.termDays||14) + " Days Maturity");
+        populateCurrencySelect(form.currency, currency);
+        const simVal = Number(document.getElementById("sim-input").value || 0);
+        const minCur = convertFromUSD(invCfg.minInvestmentUSD || 200, currency);
+        form.amount.value = simVal >= minCur ? simVal : minCur;
+
+        document.getElementById("im-title").textContent = asset.name + " (" + asset.symbol + ")";
+        document.getElementById("im-sub").textContent = (asset.termLabel || "14 Days Maturity") + " · Spot: " + formatMoney(convertFromUSD(asset.price, currency), currency);
+        document.getElementById("im-about").textContent = asset.desc || "";
+        document.getElementById("tl-step2").textContent = asset.termLabel || ((asset.termDays||14) + " Days");
+        document.getElementById("tl-step3").textContent = totPct + "% Total Payout";
+        document.getElementById("im-btc-addr").textContent = investBtcAddress || "Not configured";
+
+        const chips = document.getElementById("im-quick-chips");
+        const baseStep = Number(invCfg.minInvestmentUSD || 200);
+        chips.innerHTML = [1, 2, 3, 5, 10].map(k => {
+          const v = convertFromUSD(baseStep * k, currency);
+          return '<button type="button" class="chip" data-qval="'+v+'">'+formatMoney(v, currency)+'</button>';
+        }).join("");
+        chips.querySelectorAll("[data-qval]").forEach(c => c.addEventListener("click", () => {
+          form.currency.value = currency;
+          form.amount.value = c.dataset.qval;
+          updateModalCalc();
+        }));
+
+        updateModalCalc();
+        openModal("inv-modal");
+      }
+
+      document.getElementById("hero-copy-btc").addEventListener("click", () => {
+        if(investBtcAddress) copyText(investBtcAddress, "Investment BTC address");
+      });
+      document.getElementById("im-cpy-btc").addEventListener("click", () => {
+        if(investBtcAddress) copyText(investBtcAddress, "Investment BTC address");
+      });
+      document.getElementById("sim-input").addEventListener("input", (e) => {
+        e.target.dataset.touched = "1";
+        updateSimulator();
+      });
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const amt = Number(form.amount.value || 0);
+        const cur = form.currency.value;
+        const pin = await requestTransactionPin("Authorize BTC Investment", "Enter your 4-digit Transaction PIN to confirm " + formatMoney(amt, cur) + " into " + form.assetName.value + ".");
+        if(!pin) return;
+
+        const btn = form.querySelector("button[type=submit]");
+        btn.disabled = true; btn.textContent = "Submitting BTC Order...";
+        try{
+          await apiRequest("INVESTMENTS", "POST", {
+            assetSymbol: form.assetSymbol.value,
+            assetName: form.assetName.value,
+            category: form.category.value,
+            assetPriceUSD: Number(form.assetPriceUSD.value),
+            termDays: Number(form.termDays.value),
+            termLabel: form.termLabel.value,
+            amount: amt,
+            currency: cur,
+            txHash: form.txHash.value.trim(),
+            pin
+          });
+          toast("BTC investment order submitted! Pending confirmation.", "success");
+          closeModal("inv-modal");
+          const invRes = await apiRequest("INVESTMENTS");
+          myInvestments = invRes.investments || [];
+          renderMyInvestments();
+        }catch(err){ toast(err.message, "danger"); }
+        btn.disabled = false; btn.textContent = "Authorize with 4-Digit PIN & Invest";
+      });
+
+      document.querySelectorAll("#cat-tabs [data-cat]").forEach(b => b.addEventListener("click", () => {
+        activeCat = b.dataset.cat;
+        document.querySelectorAll("#cat-tabs [data-cat]").forEach(x => x.classList.toggle("active", x === b));
+        renderCatalog();
+      }));
+
+      try{
+        const [prof, bal, depInfo, catRes, invRes] = await Promise.all([
+          apiRequest("PROFILE"),
+          apiRequest("BALANCE"),
+          apiRequest("USER_DEPOSIT_INFO"),
+          apiRequest("INVEST_CATALOG", "GET", null, { noAuth: true }),
+          apiRequest("INVESTMENTS")
+        ]);
+        const u = prof.user || prof;
+        if(!ensurePinConfigured(u)) return;
+        if(bal.rates) updateLiveRates(bal.rates);
+        currency = u.currency || depInfo.investmentConfig?.defaultCurrency || "USD";
+        invCfg = catRes.investmentConfig || depInfo.investmentConfig || invCfg;
+        investBtcAddress = depInfo.investmentBtcAddress || invCfg.defaultBtcAddress || "";
+        btcPriceUSD = Number(catRes.btcPriceUSD || 59260.12);
+        catalog = catRes.assets || [];
+        payoutTiers = catRes.payoutTiers || [];
+        myInvestments = invRes.investments || [];
+
+        initProfileMenu(u);
+        initCurrencySwitcher(currency, (r) => {
+          currency = r.currency;
+          document.getElementById("sim-input").dataset.touched = "";
+          renderHeroAndTiers(); renderCatalog(); renderMyInvestments();
+        });
+        renderHeroAndTiers(); renderCatalog(); renderMyInvestments();
+      }catch(err){ toast(err.message, "danger"); }
+    })();
+  </script>
+</body>
+</html>

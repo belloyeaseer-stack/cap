@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050C18" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%228%22%20y1%3D%226%22%20x2%3D%2256%22%20y2%3D%2258%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FDF3D1%22/%3E%3Cstop%20offset%3D%220.48%22%20stop-color%3D%22%23D4A843%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238F6717%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23050C18%22/%3E%3Cpolygon%20points%3D%2232%2C7%2054%2C19.5%2054%2C44.5%2032%2C57%2010%2C44.5%2010%2C19.5%22%20fill%3D%22rgba%28212%2C168%2C67%2C0.12%29%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%222.6%22/%3E%3Cpolygon%20points%3D%2232%2C14%2047%2C22.5%2047%2C41.5%2032%2C50%2017%2C41.5%2017%2C22.5%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%221.2%22%20opacity%3D%220.55%22/%3E%3Cpath%20d%3D%22M39.5%2024.5C37.6%2022.1%2034.8%2020.8%2031.6%2020.8C25.5%2020.8%2021%2025.5%2021%2032C21%2038.5%2025.5%2043.2%2031.6%2043.2C35%2043.2%2037.9%2041.7%2039.8%2039.2%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22/%3E%3Cpolygon%20points%3D%2232%2C27.5%2036.5%2C32%2032%2C36.5%2027.5%2C32%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E" />
+  <title>Capitaiora · Banking, Refined.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --navy:#0B1B33; --navy-deep:#050C18; --gold:#D4A843; --gold-2:#FBF0C9; --muted:#94A3B8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body { font-family:'Inter',system-ui,sans-serif; min-height:100dvh; width:100%; overflow:hidden; background:radial-gradient(circle at 50% 25%, #11284C 0%, var(--navy-deep) 68%); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; -webkit-font-smoothing:antialiased; }
+    .bg-grid { position:absolute; inset:0; pointer-events:none; background-image:linear-gradient(rgba(212,168,67,.045) 1px, transparent 1px),linear-gradient(90deg, rgba(212,168,67,.045) 1px, transparent 1px); background-size:46px 46px; mask-image:radial-gradient(circle at center, rgba(0,0,0,.95) 8%, transparent 72%); -webkit-mask-image:radial-gradient(circle at center, rgba(0,0,0,.95) 8%, transparent 72%); }
+    .aura { position:absolute; width:min(540px,94vw); height:min(540px,94vw); border-radius:50%; background:radial-gradient(circle, rgba(212,168,67,.18) 0%, rgba(19,44,82,.26) 44%, transparent 72%); filter:blur(22px); pointer-events:none; animation:auraPulse 3.4s ease-in-out infinite; }
+    .stage { position:relative; z-index:2; text-align:center; padding:24px; width:min(100%,460px); animation:enter .85s cubic-bezier(.16,1,.3,1) forwards; transition:opacity .38s ease, transform .38s ease; }
+    .stage.leaving { opacity:0; transform:scale(.97); }
+    .emblem-wrap { width:112px; height:112px; margin:0 auto 28px; position:relative; display:flex; align-items:center; justify-content:center; }
+    .orbit { position:absolute; inset:0; border-radius:50%; border:1px solid rgba(212,168,67,.3); animation:spin 16s linear infinite; }
+    .orbit::before { content:""; position:absolute; top:-3.5px; left:50%; transform:translateX(-50%); width:7px; height:7px; border-radius:50%; background:var(--gold-2); box-shadow:0 0 14px var(--gold); }
+    .emblem-box { width:86px; height:86px; border-radius:26px; background:linear-gradient(155deg, rgba(19,44,82,.96), rgba(5,12,24,.98)); border:1px solid rgba(212,168,67,.52); box-shadow:0 24px 56px rgba(0,0,0,.6), inset 0 1px 0 rgba(251,240,201,.28); display:flex; align-items:center; justify-content:center; }
+    .emblem-box svg { width:54px; height:54px; }
+    .draw { stroke-dasharray:260; stroke-dashoffset:260; animation:drawLine 1.25s cubic-bezier(.22,1,.36,1) .15s forwards; }
+    .wordmark { font-family:'Playfair Display',Georgia,serif; font-size:clamp(32px,8.5vw,48px); font-weight:700; letter-spacing:.16em; text-transform:uppercase; background:linear-gradient(180deg, #FFFFFF 18%, #FBF0C9 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:12px; }
+    .rule { width:68px; height:1px; margin:0 auto 14px; background:linear-gradient(90deg, transparent, var(--gold), transparent); }
+    .tagline { font-size:clamp(12px,2.8vw,14px); font-weight:500; letter-spacing:.28em; text-transform:uppercase; color:var(--gold-2); opacity:.92; }
+    .progress { width:184px; height:3px; border-radius:99px; background:rgba(255,255,255,.1); margin:36px auto 0; overflow:hidden; }
+    .progress-bar { height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg, #8F6717, var(--gold), var(--gold-2)); animation:run 2.1s cubic-bezier(.4,0,.2,1) forwards; }
+    .sec-badge { position:fixed; bottom:max(22px, env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); z-index:2; display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border-radius:999px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); color:var(--muted); font-size:11px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; white-space:nowrap; }
+    .sec-badge svg { color:var(--gold); flex-shrink:0; }
+    @keyframes enter { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+    @keyframes drawLine { to { stroke-dashoffset:0; } }
+    @keyframes run { 0% { width:0%; } 65% { width:78%; } 100% { width:100%; } }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    @keyframes auraPulse { 0%, 100% { transform:scale(1); opacity:.82; } 50% { transform:scale(1.06); opacity:1; } }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="aura" aria-hidden="true"></div>
+  <main class="stage" id="splash-stage">
+    <div class="emblem-wrap">
+      <div class="orbit"></div>
+      <div class="emblem-box">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Capitaiora Crest">
+          <defs><linearGradient id="spG" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FDF3D1"/><stop offset="48%" stop-color="#D4A843"/><stop offset="100%" stop-color="#916818"/></linearGradient></defs>
+          <polygon class="draw" points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="url(#spG)" stroke-width="2.3"/>
+          <polygon class="draw" points="32,11 49.5,21 49.5,43 32,53 14.5,43 14.5,21" stroke="url(#spG)" stroke-width="1" opacity="0.5"/>
+          <path class="draw" d="M40.5 23.8C38.4 21.1 35.3 19.6 31.7 19.6C25 19.6 20 24.8 20 32C20 39.2 25 44.4 31.7 44.4C35.5 44.4 38.7 42.7 40.8 39.8" stroke="url(#spG)" stroke-width="3.4" stroke-linecap="round"/>
+          <polygon points="32.5,27 37.5,32 32.5,37 27.5,32" fill="url(#spG)"/>
+        </svg>
+      </div>
+    </div>
+    <h1 class="wordmark">Capitaiora</h1>
+    <div class="rule"></div>
+    <p class="tagline">Banking, Refined.</p>
+    <div class="progress"><div class="progress-bar"></div></div>
+  </main>
+  <div class="sec-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5L20 6v6c0 5.2-3.4 8.8-8 10.5C7.4 20.8 4 17.2 4 12V6l8-3.5z" fill="currentColor" fill-opacity="0.15"/><polyline points="9 12.2 11.2 14.4 15.5 9.8"/></svg><span>256-Bit Encrypted · Private Treasury</span></div>
+  <script src="config.js"></script>
+  <script>
+    setTimeout(() => {
+      const s = document.getElementById("splash-stage");
+      if (s) s.classList.add("leaving");
+      setTimeout(() => { goTo(hasValidSession() ? "dashboard.html" : "login.html"); }, 350);
+    }, 2100);
+  </script>
+</body>
+</html>

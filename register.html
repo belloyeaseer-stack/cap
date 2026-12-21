@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1B33" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%228%22%20y1%3D%226%22%20x2%3D%2256%22%20y2%3D%2258%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FDF3D1%22/%3E%3Cstop%20offset%3D%220.48%22%20stop-color%3D%22%23D4A843%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238F6717%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23050C18%22/%3E%3Cpolygon%20points%3D%2232%2C7%2054%2C19.5%2054%2C44.5%2032%2C57%2010%2C44.5%2010%2C19.5%22%20fill%3D%22rgba%28212%2C168%2C67%2C0.12%29%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%222.6%22/%3E%3Cpolygon%20points%3D%2232%2C14%2047%2C22.5%2047%2C41.5%2032%2C50%2017%2C41.5%2017%2C22.5%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%221.2%22%20opacity%3D%220.55%22/%3E%3Cpath%20d%3D%22M39.5%2024.5C37.6%2022.1%2034.8%2020.8%2031.6%2020.8C25.5%2020.8%2021%2025.5%2021%2032C21%2038.5%2025.5%2043.2%2031.6%2043.2C35%2043.2%2037.9%2041.7%2039.8%2039.2%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22/%3E%3Cpolygon%20points%3D%2232%2C27.5%2036.5%2C32%2032%2C36.5%2027.5%2C32%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E" />
+  <title>Open Account · Capitaiora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --navy:#0B1B33; --navy-deep:#050C18; --navy-2:#14305A; --gold:#D4A843; --gold-2:#FBF0C9; --bg:#F3F5F9; --surface:#FFFFFF; --text:#0F172A; --muted:#64748B; --border:#E2E8F0; --success:#059669; --danger:#DC2626; }
+    * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+    html, body { font-family:'Inter',system-ui,sans-serif; min-height:100dvh; width:100%; overflow-x:hidden; background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased; }
+    button, input, select { font:inherit; } .row-2 { display:grid; grid-template-columns:1fr; gap:0 12px; } @media (min-width:540px){ .row-2 { grid-template-columns:1fr 1fr; } } a { color:inherit; text-decoration:none; }
+    .auth-grid { display:grid; grid-template-columns:1fr; min-height:100dvh; width:100%; }
+    .showcase { background:radial-gradient(circle at 85% 12%, #183A6E 0%, var(--navy) 52%, var(--navy-deep) 100%); color:#fff; padding:max(26px, env(safe-area-inset-top)) 20px 68px; position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; }
+    .showcase::before { content:""; position:absolute; inset:0; pointer-events:none; background-image:linear-gradient(rgba(212,168,67,.05) 1px, transparent 1px),linear-gradient(90deg, rgba(212,168,67,.05) 1px, transparent 1px); background-size:42px 42px; }
+    .showcase-in { position:relative; z-index:2; max-width:470px; margin:0 auto; width:100%; }
+    .brand-row { display:flex; align-items:center; gap:13px; }
+    .brand-crest { width:46px; height:46px; flex-shrink:0; }
+    .brand-name { font-family:'Playfair Display',Georgia,serif; font-size:22px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#fff; }
+    .brand-sub { font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-2); }
+    .hero-copy { display:none; margin-top:52px; }
+    .hero-copy h1 { font-family:'Playfair Display',Georgia,serif; font-size:38px; line-height:1.16; margin-bottom:16px; }
+    .hero-copy p { color:#CBD5E1; font-size:15px; line-height:1.65; margin-bottom:28px; }
+    .pillars { display:flex; flex-direction:column; gap:14px; }
+    .pillar { display:flex; align-items:center; gap:14px; padding:15px 16px; border-radius:15px; background:rgba(255,255,255,.045); border:1px solid rgba(212,168,67,.2); }
+    .pillar-ico { width:40px; height:40px; border-radius:12px; background:rgba(212,168,67,.15); color:var(--gold-2); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .pillar strong { display:block; font-size:14px; color:#fff; } .pillar span { font-size:12px; color:#94A3B8; }
+    .showcase-foot { display:none; position:relative; z-index:2; font-size:12px; color:#94A3B8; margin-top:40px; }
+    .panel { display:flex; align-items:flex-start; justify-content:center; padding:0 16px max(36px, env(safe-area-inset-bottom)); margin-top:-42px; position:relative; z-index:3; }
+    .card { width:min(100%,520px); background:var(--surface); border-radius:22px; padding:28px 22px; box-shadow:0 24px 60px rgba(11,27,51,.14); border:1px solid rgba(11,27,51,.06); }
+    .card h2 { font-size:24px; font-weight:700; color:var(--navy); margin-bottom:4px; }
+    .sub { font-size:14px; color:var(--muted); margin-bottom:22px; }
+    .input-group { display:flex; flex-direction:column; gap:6px; margin-bottom:15px; }
+    .label { font-size:13px; font-weight:600; color:var(--navy); }
+    .input-wrap { position:relative; display:flex; align-items:center; }
+    .input { width:100%; min-height:48px; padding:12px 14px; border:1px solid #CBD5E1; border-radius:12px; background:#fff; color:var(--text); outline:none; font-size:16px; transition:border-color .15s, box-shadow .15s; }
+    .input.has-eye { padding-right:48px; }
+    .input:focus { border-color:var(--navy); box-shadow:0 0 0 3px rgba(11,27,51,.1); }
+    .eye-btn { position:absolute; right:4px; width:42px; height:42px; min-height:42px; background:transparent; border:none; color:var(--muted); cursor:pointer; display:flex; align-items:center; justify-content:center; border-radius:10px; }
+    .err { font-size:12px; color:var(--danger); min-height:16px; }
+    .btn { width:100%; min-height:50px; border:none; border-radius:13px; font-weight:600; font-size:15px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px; transition:transform .12s, filter .15s; touch-action:manipulation; }
+    .btn:active { transform:scale(.99); } .btn:disabled { opacity:.65; cursor:not-allowed; }
+    .btn-primary { background:linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color:#fff; box-shadow:0 10px 24px rgba(11,27,51,.2); }
+    .btn-gold { background:linear-gradient(135deg, var(--gold) 0%, #BC8C26 100%); color:var(--navy); box-shadow:0 10px 24px rgba(212,168,67,.28); }
+    .links { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:20px; font-size:14px; flex-wrap:wrap; }
+    .links a { color:var(--navy); font-weight:600; } .links a:hover { color:var(--gold); }
+    .sec-note { display:flex; align-items:center; justify-content:center; gap:7px; margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--muted); }
+    .strength-bar { height:4px; border-radius:99px; background:#E2E8F0; overflow:hidden; margin-top:4px; }
+    .strength-fill { height:100%; width:0%; transition:width .25s, background .25s; }
+    .hidden { display:none !important; }
+    @media (min-width:768px) { .card { padding:36px 34px; } }
+    @media (min-width:1024px) { .auth-grid { grid-template-columns:1.05fr 1fr; } .showcase { padding:48px 54px; } .hero-copy, .showcase-foot { display:block; } .panel { margin-top:0; align-items:center; padding:40px 32px; background:var(--bg); } }
+</style>
+</head>
+<body>
+  <div class="auth-grid">
+    
+    <section class="showcase">
+      <div class="showcase-in">
+        <div class="brand-row"><svg class="brand-crest" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="cg7" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FDF3D1"/><stop offset="48%" stop-color="#D4A843"/><stop offset="100%" stop-color="#916818"/></linearGradient></defs><polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="rgba(212,168,67,0.11)" stroke="url(#cg7)" stroke-width="2.2"/><polygon points="32,11 49.5,21 49.5,43 32,53 14.5,43 14.5,21" fill="none" stroke="url(#cg7)" stroke-width="1" opacity="0.45"/><path d="M40.5 23.8C38.4 21.1 35.3 19.6 31.7 19.6C25 19.6 20 24.8 20 32C20 39.2 25 44.4 31.7 44.4C35.5 44.4 38.7 42.7 40.8 39.8" stroke="url(#cg7)" stroke-width="3.4" stroke-linecap="round"/><polygon points="32.5,27 37.5,32 32.5,37 27.5,32" fill="url(#cg7)"/></svg><div><div class="brand-name">Capitaiora</div><div class="brand-sub">Private Wealth &amp; Banking</div></div></div>
+        <div class="hero-copy">
+          <h1>Private banking engineered for clarity and global reach.</h1>
+          <p>Manage dual-currency USD &amp; EUR balances, initiate international wires, control Standard &amp; Sovereign Black virtual cards, and track every settlement seamlessly.</p>
+          <div class="pillars">
+            <div class="pillar"><div class="pillar-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" fill="currentColor" fill-opacity="0.12"/><line x1="2.5" y1="12" x2="21.5" y2="12"/><path d="M12 2.5a14.5 14.5 0 0 1 3.8 9.5 14.5 14.5 0 0 1-3.8 9.5 14.5 14.5 0 0 1-3.8-9.5A14.5 14.5 0 0 1 12 2.5z"/></svg></div><div><strong>Dual-Currency Treasury</strong><span>Switch effortlessly between USD and EUR ledgers anytime.</span></div></div>
+            <div class="pillar"><div class="pillar-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3" fill="currentColor" fill-opacity="0.13"/><line x1="2" y1="9.5" x2="22" y2="9.5"/><line x1="6" y1="15" x2="10.5" y2="15"/><circle cx="17.5" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg></div><div><strong>Dual Virtual Card Suite</strong><span>Standard Virtual + Sovereign Black Reserve Premium cards.</span></div></div>
+            <div class="pillar"><div class="pillar-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5L20 6v6c0 5.2-3.4 8.8-8 10.5C7.4 20.8 4 17.2 4 12V6l8-3.5z" fill="currentColor" fill-opacity="0.15"/><polyline points="9 12.2 11.2 14.4 15.5 9.8"/></svg></div><div><strong>Institutional Security</strong><span>End-to-end encrypted sessions and verified bank statements.</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="showcase-foot">Capitaiora Financial Services · 256-Bit TLS Encrypted Portal</div>
+    </section>
+
+    <main class="panel">
+      <section class="card">
+        <h2>Open your account</h2>
+        <p class="sub">Start banking with Capitaiora in less than a minute.</p>
+        <form id="reg-form" novalidate>
+          <div class="input-group"><label class="label" for="r-name">Full Legal Name</label><input class="input" id="r-name" name="fullName" autocomplete="name" placeholder="Johnathan Vance" required /><div class="err" id="e-name"></div></div>
+          <div class="row-2">
+            <div class="input-group"><label class="label" for="r-email">Email Address</label><input class="input" id="r-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required /><div class="err" id="e-email"></div></div>
+            <div class="input-group"><label class="label" for="r-phone">Phone Number</label><input class="input" id="r-phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 555 234 5678" required /><div class="err" id="e-phone"></div></div>
+          </div>
+          <div class="row-2">
+            <div class="input-group"><label class="label" for="r-dob">Date of Birth</label><input class="input" id="r-dob" name="dob" type="date" required /><div class="err" id="e-dob"></div></div>
+            <div class="input-group"><label class="label" for="r-ssn">SSN (Social Security Number)</label><input class="input" id="r-ssn" name="ssn" type="text" maxlength="11" inputmode="numeric" placeholder="XXX-XX-XXXX" required /><div class="err" id="e-ssn"></div></div>
+          </div>
+          <div class="row-2">
+            <div class="input-group"><label class="label" for="r-country">Country</label><select class="input" id="r-country" name="country" required><option value="">Select country</option><option value="United States" selected>United States</option><option value="United Kingdom">United Kingdom</option><option value="Canada">Canada</option><option value="Nigeria">Nigeria</option><option value="Germany">Germany</option><option value="France">France</option><option value="Australia">Australia</option><option value="Switzerland">Switzerland</option><option value="United Arab Emirates">United Arab Emirates</option><option value="Singapore">Singapore</option><option value="Netherlands">Netherlands</option><option value="Spain">Spain</option><option value="Italy">Italy</option><option value="Ireland">Ireland</option><option value="South Africa">South Africa</option><option value="Ghana">Ghana</option><option value="Kenya">Kenya</option><option value="India">India</option><option value="Brazil">Brazil</option><option value="Mexico">Mexico</option><option value="Japan">Japan</option><option value="South Korea">South Korea</option><option value="Sweden">Sweden</option><option value="Norway">Norway</option><option value="Denmark">Denmark</option><option value="Finland">Finland</option><option value="Belgium">Belgium</option><option value="Austria">Austria</option><option value="Portugal">Portugal</option><option value="Poland">Poland</option><option value="New Zealand">New Zealand</option><option value="Saudi Arabia">Saudi Arabia</option><option value="Qatar">Qatar</option><option value="Kuwait">Kuwait</option><option value="Turkey">Turkey</option><option value="Egypt">Egypt</option><option value="Morocco">Morocco</option><option value="Israel">Israel</option><option value="China">China</option><option value="Hong Kong">Hong Kong</option><option value="Malaysia">Malaysia</option><option value="Indonesia">Indonesia</option><option value="Philippines">Philippines</option><option value="Thailand">Thailand</option><option value="Vietnam">Vietnam</option><option value="Argentina">Argentina</option><option value="Chile">Chile</option><option value="Colombia">Colombia</option><option value="Peru">Peru</option><option value="Jamaica">Jamaica</option><option value="Trinidad and Tobago">Trinidad and Tobago</option><option value="Bahamas">Bahamas</option><option value="Cyprus">Cyprus</option><option value="Greece">Greece</option><option value="Czech Republic">Czech Republic</option><option value="Hungary">Hungary</option><option value="Romania">Romania</option><option value="Luxembourg">Luxembourg</option><option value="Malta">Malta</option><option value="Other">Other</option></select><div class="err" id="e-country"></div></div>
+            <div class="input-group"><label class="label" for="r-state">State / Province</label><input class="input" id="r-state" name="state" type="text" placeholder="e.g. California, New York" required /><div class="err" id="e-state"></div></div>
+          </div>
+          <div class="input-group"><label class="label" for="r-pass">Password</label><div class="input-wrap"><input class="input has-eye" id="r-pass" name="password" type="password" autocomplete="new-password" placeholder="Min 8 chars, 1 uppercase, 1 digit" required /><button type="button" class="eye-btn" id="toggle-pw1" aria-label="Show password"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12s4-7.5 10.5-7.5S22.5 12 22.5 12s-4 7.5-10.5 7.5S1.5 12 1.5 12z" fill="currentColor" fill-opacity="0.1"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="strength-bar"><div class="strength-fill" id="pw-bar"></div></div><div class="err" id="e-pass"></div></div>
+          <div class="input-group"><label class="label" for="r-conf">Confirm Password</label><input class="input" id="r-conf" name="confirm" type="password" autocomplete="new-password" placeholder="Repeat password" required /><div class="err" id="e-conf"></div></div>
+          <button type="submit" class="btn btn-gold" style="margin-top:6px">Create Private Account</button>
+        </form>
+        <div class="links"><span style="color:var(--muted)">Already a client?</span><a href="login.html">Sign In →</a></div>
+        <div class="sec-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="11" width="17" height="10.5" rx="2.5" fill="currentColor" fill-opacity="0.14"/><path d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11"/></svg><span>Bank-grade TLS encryption protects your profile</span></div>
+      </section>
+    </main>
+  </div>
+  <script src="config.js"></script>
+  <script>
+    const pwInp = document.getElementById("r-pass"), pwBar = document.getElementById("pw-bar");
+    document.getElementById("toggle-pw1").addEventListener("click", () => { pwInp.type = pwInp.type === "password" ? "text" : "password"; });
+    pwInp.addEventListener("input", () => { const v = pwInp.value; let sc = 0; if (v.length >= 8) sc += 35; if (/[A-Z]/.test(v)) sc += 30; if (/[0-9]/.test(v)) sc += 25; if (/[^A-Za-z0-9]/.test(v)) sc += 10; pwBar.style.width = sc + "%"; pwBar.style.background = sc >= 85 ? "#059669" : sc >= 50 ? "#D97706" : "#DC2626"; });
+    // Auto-format SSN as XXX-XX-XXXX while typing
+    const ssnInp = document.getElementById("r-ssn");
+    ssnInp.addEventListener("input", () => {
+      const digits = ssnInp.value.replace(/\D/g, "").slice(0, 9);
+      let out = digits;
+      if (digits.length > 5) out = digits.slice(0, 3) + "-" + digits.slice(3, 5) + "-" + digits.slice(5);
+      else if (digits.length > 3) out = digits.slice(0, 3) + "-" + digits.slice(3);
+      ssnInp.value = out;
+    });
+
+    const form = document.getElementById("reg-form");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      ["e-name","e-email","e-phone","e-dob","e-ssn","e-country","e-state","e-pass","e-conf"].forEach(id => document.getElementById(id).textContent = "");
+      const fullName = form.fullName.value.trim();
+      const email = form.email.value.trim();
+      const phone = form.phone.value.trim();
+      const dob = form.dob.value.trim();
+      const ssn = form.ssn.value.trim();
+      const country = form.country.value.trim();
+      const state = form.state.value.trim();
+      const password = form.password.value;
+      const confirm = form.confirm.value;
+      let ok = true;
+      if (fullName.length < 2) { document.getElementById("e-name").textContent = "Enter your full name."; ok = false; }
+      if (!validators.email(email)) { document.getElementById("e-email").textContent = "Enter a valid email."; ok = false; }
+      if (!validators.phone(phone)) { document.getElementById("e-phone").textContent = "Enter a valid phone number."; ok = false; }
+      if (!dob) { document.getElementById("e-dob").textContent = "Select your date of birth."; ok = false; }
+      if (ssn.replace(/\D/g, "").length < 4) { document.getElementById("e-ssn").textContent = "Enter a valid SSN (e.g. 123-45-6789)."; ok = false; }
+      if (!country) { document.getElementById("e-country").textContent = "Select your country."; ok = false; }
+      if (state.length < 2) { document.getElementById("e-state").textContent = "Enter your state or province."; ok = false; }
+      if (!validators.password(password)) { document.getElementById("e-pass").textContent = "8+ chars, 1 uppercase letter, and 1 number required."; ok = false; }
+      if (password !== confirm) { document.getElementById("e-conf").textContent = "Passwords do not match."; ok = false; }
+      if (!ok) return;
+      const btn = form.querySelector("button[type=submit]");
+      btn.disabled = true; btn.textContent = "Opening Account...";
+      try {
+        const data = await apiRequest("REGISTER", "POST", { fullName, email, phone, dob, ssn, country, state, password }, { noAuth: true });
+        saveSession(data.token, data.user);
+        toast("Account created! Now set your 4-digit Transaction PIN.", "success");
+        setTimeout(() => goTo("set-pin.html"), 450);
+      } catch (err) { toast(err.message, "danger"); btn.disabled = false; btn.textContent = "Create Private Account"; }
+    });
+  </script>
+</body>
+</html>
