@@ -2,7 +2,7 @@
  * 👇 PASTE YOUR DEPLOYED NODE.JS BACKEND URL BELOW. THAT IS THE ONLY EDIT.
  */
 window.CAPITA = {
-  API_BASE_URL: "https://capitaiora-api.pxxlspace.cv",
+  API_BASE_URL: "https://servers.de.deplexo.com",
 
   APP_NAME: "Capitaiora",
   DEFAULT_CURRENCY: "USD",
